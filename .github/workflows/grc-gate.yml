@@ -1,5 +1,4 @@
-# grc-gate: run the policy gate on every pull request.
-# Week 3 starter: install Conftest, run three namespaces, upload evidence.
+# grc-gate: Week 3 policy gate + Week 4 signed evidence.
 name: grc-gate
 
 on:
@@ -10,6 +9,7 @@ on:
 permissions:
   contents: read
   pull-requests: write
+  id-token: write   # required for Cosign keyless signing (Week 4)
 
 jobs:
   grc-gate:
@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # 1. Install Conftest at a pinned version (not latest).
+      # --- Week 3: install Conftest (pinned) ---
       - name: Install Conftest (pinned v0.56.0)
         run: |
           set -euo pipefail
@@ -26,9 +26,13 @@ jobs:
             | tar xz -C /usr/local/bin conftest
           conftest --version
 
-      # 2. Run three policy namespaces against committed plan.json.
-      #    Write results to evidence/conftest-results.json.
-      #    Fail the job if any namespace reports a failure.
+      # --- Week 4: install Cosign (pinned) ---
+      - name: Install Cosign
+        uses: sigstore/cosign-installer@v3.7.0
+        with:
+          cosign-release: v2.4.1
+
+      # --- Week 3: run three namespaces; fail on deny ---
       - name: Run policy gate
         run: |
           set -euo pipefail
@@ -43,11 +47,30 @@ jobs:
             plan.json \
             -o json | tee evidence/conftest-results.json
 
-      # 3. Upload evidence/ even when the gate fails.
+      # --- Week 4: bundle, hash, keyless sign ---
+      - name: Bundle and hash evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          tar -czf evidence.tar.gz evidence
+          sha256sum evidence.tar.gz | tee evidence.tar.gz.sha256
+
+      - name: Sign evidence bundle (keyless Cosign)
+        if: always() && hashFiles('evidence.tar.gz') != ''
+        run: |
+          set -euo pipefail
+          cosign sign-blob --yes --bundle evidence.sig.bundle evidence.tar.gz
+          ls -la evidence.tar.gz evidence.tar.gz.sha256 evidence.sig.bundle
+
+      # --- Weeks 3+4: upload evidence even on gate failure ---
       - name: Upload evidence artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: grc-evidence-${{ github.run_id }}
-          path: evidence/
+          path: |
+            evidence/
+            evidence.tar.gz
+            evidence.tar.gz.sha256
+            evidence.sig.bundle
           if-no-files-found: warn
