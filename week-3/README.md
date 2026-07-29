@@ -1,33 +1,36 @@
 # Week 3: Run the Gate in CI
 
-**Status: In progress**
+**Status: Complete**
 
 Part of the [GRC Engineering Club 6-Week Challenge](../README.md).
 
-Follow the starter in [`week-3/`](week-3/) (nested starter brief).
+## What you built
 
-## What this week adds
+Every pull request runs Conftest against the committed Terraform plan. Failed policy = failed check.
 
-Week 1 built compliant infrastructure. Week 2 wrote policies that judge a plan. Week 3 **automates** that judgment: every change runs through Conftest in GitHub Actions before merge.
-
-## Starter checklist (Done when)
-
-- [ ] Workflow runs on PR
-- [ ] Plan JSON is generated/committed for the gate
-- [ ] All three Conftest namespaces pass on compliant code
-- [ ] Intentionally broken PR fails the gate
-- [ ] Evidence artifact attached to both runs
-- [ ] Branch protection requires `grc-gate`
-
-## Layout in this repo
-
-| Starter name | Here |
-|--------------|------|
-| `plan.json` | [`../plan.json`](../plan.json) (from Week 1) |
-| `policies/` | [`../week-2/policies/`](../week-2/policies/) |
-| `.github/workflows/grc-gate.yml` | [`../.github/workflows/grc-gate.yml`](../.github/workflows/grc-gate.yml) |
+| Piece | Location |
+|-------|----------|
+| Workflow | [`.github/workflows/grc-gate.yml`](../.github/workflows/grc-gate.yml) |
+| Committed plan | [`../plan.json`](../plan.json) |
+| Policies | [`../week-2/policies/`](../week-2/policies/) |
 
 Namespaces: `compliance.sc28_aws`, `compliance.ac3_aws`, `compliance.cm6_aws`.
+
+## Demo PRs
+
+| Path | PR | Result |
+|------|-----|--------|
+| Green (compliant) | [#1](https://github.com/tiffanymwr15/grc-6-week-challenge/pull/1) | `grc-gate` passed, merged |
+| Red (broken SC-28) | [#2](https://github.com/tiffanymwr15/grc-6-week-challenge/pull/2) | `grc-gate` failed; blocked by branch protection |
+
+## Done when
+
+- [x] Workflow runs on PR
+- [x] Plan JSON committed for the gate
+- [x] All three Conftest namespaces pass on compliant code
+- [x] Intentionally broken PR fails the gate
+- [x] Evidence artifact attached to both runs
+- [x] Branch protection requires `grc-gate`
 
 ## Previous / next
 
