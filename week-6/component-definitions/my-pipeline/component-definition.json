@@ -1,0 +1,128 @@
+{
+  "component-definition": {
+    "uuid": "3fbf54b7-bbdf-4a75-8029-e1e191f8a3de",
+    "metadata": {
+      "title": "GRC Engineering Club 6-Week Challenge Pipeline",
+      "last-modified": "2026-07-29T20:50:00.000Z",
+      "version": "1.0.0",
+      "oscal-version": "1.2.1",
+      "parties": [
+        {
+          "uuid": "804fc161-790a-4c87-be6c-f1cce1c8231d",
+          "type": "person",
+          "name": "Tiffany Walker-Roper"
+        }
+      ]
+    },
+    "components": [
+      {
+        "uuid": "d9e17e2a-4a6b-4c01-9c26-913ad792e909",
+        "type": "software",
+        "title": "Compliant S3 + policy gate + signed evidence pipeline",
+        "description": "Terraform-built S3 baseline (Week 1), Rego/Conftest gate (Weeks 2-3), Cosign-signed evidence (Week 4), and CloudTrail/Security Hub monitoring (Week 5).",
+        "control-implementations": [
+          {
+            "uuid": "c1808cbc-95a0-48d4-b095-baa1516b073e",
+            "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+            "description": "Controls implemented by the 6-week challenge pipeline.",
+            "implemented-requirements": [
+              {
+                "uuid": "ce9cf3ee-d83b-40ec-ba2a-9bbdd6591e08",
+                "control-id": "sc-28",
+                "description": "AES-256 server-side encryption on primary and log S3 buckets; Conftest policy compliance.sc28_aws denies missing encryption configs at plan time.",
+                "props": [
+                  {
+                    "name": "terraform-resource",
+                    "value": "aws_s3_bucket_server_side_encryption_configuration.primary"
+                  },
+                  {
+                    "name": "implementation-status",
+                    "value": "implemented"
+                  }
+                ],
+                "links": [
+                  {
+                    "href": "../week-4/evidence/evidence.tar.gz",
+                    "rel": "evidence",
+                    "text": "Signed CI evidence bundle (plan.json + conftest-results.json)"
+                  }
+                ]
+              },
+              {
+                "uuid": "196b5a52-62c3-4c3f-a68c-7cac79faf216",
+                "control-id": "ac-3",
+                "description": "S3 public access block with all four flags true on primary and log buckets; Conftest policy compliance.ac3_aws enforces at plan time.",
+                "props": [
+                  {
+                    "name": "terraform-resource",
+                    "value": "aws_s3_bucket_public_access_block.primary"
+                  },
+                  {
+                    "name": "implementation-status",
+                    "value": "implemented"
+                  }
+                ],
+                "links": [
+                  {
+                    "href": "../week-4/evidence/evidence.tar.gz",
+                    "rel": "evidence",
+                    "text": "Signed CI evidence bundle (plan.json + conftest-results.json)"
+                  }
+                ]
+              },
+              {
+                "uuid": "d9fe52c6-7ca7-4966-86fc-ac5c4c44d10e",
+                "control-id": "au-3",
+                "description": "S3 access logging from primary bucket to dedicated log bucket with ownership controls and log-delivery-write ACL; CloudTrail management events with log file validation (Week 5).",
+                "props": [
+                  {
+                    "name": "terraform-resource",
+                    "value": "aws_s3_bucket_logging.primary"
+                  },
+                  {
+                    "name": "implementation-status",
+                    "value": "implemented"
+                  }
+                ],
+                "links": [
+                  {
+                    "href": "../week-4/evidence/evidence.tar.gz",
+                    "rel": "evidence",
+                    "text": "Signed CI evidence bundle (plan.json + conftest-results.json)"
+                  },
+                  {
+                    "href": "../week-5/evidence/security-hub-findings.json",
+                    "rel": "evidence",
+                    "text": "Captured Security Hub findings from Week 5 monitoring baseline"
+                  }
+                ]
+              },
+              {
+                "uuid": "920cefe2-b6e6-44b3-b165-ef4a68268acd",
+                "control-id": "cm-6",
+                "description": "Required tags (Project, Environment, ManagedBy, ComplianceScope) via provider default_tags; versioning on primary bucket; Conftest policy compliance.cm6_aws enforces tags_all at plan time.",
+                "props": [
+                  {
+                    "name": "terraform-resource",
+                    "value": "aws_s3_bucket.primary (tags_all) / aws_s3_bucket_versioning.primary"
+                  },
+                  {
+                    "name": "implementation-status",
+                    "value": "implemented"
+                  }
+                ],
+                "links": [
+                  {
+                    "href": "../week-4/evidence/evidence.tar.gz",
+                    "rel": "evidence",
+                    "text": "Signed CI evidence bundle (plan.json + conftest-results.json)"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

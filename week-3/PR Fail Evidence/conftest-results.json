@@ -1,0 +1,25 @@
+[
+	{
+		"filename": "plan.json",
+		"namespace": "compliance.sc28_aws",
+		"successes": 0,
+		"failures": [
+			{
+				"msg": "[SC-28] aws_s3_bucket.log: no matching aws_s3_bucket_server_side_encryption_configuration. Remediation: add one referencing this bucket."
+			},
+			{
+				"msg": "[SC-28] aws_s3_bucket.primary: no matching aws_s3_bucket_server_side_encryption_configuration. Remediation: add one referencing this bucket."
+			}
+		]
+	},
+	{
+		"filename": "plan.json",
+		"namespace": "compliance.ac3_aws",
+		"successes": 1
+	},
+	{
+		"filename": "plan.json",
+		"namespace": "compliance.cm6_aws",
+		"successes": 1
+	}
+]
