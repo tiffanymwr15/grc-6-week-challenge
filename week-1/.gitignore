@@ -1,0 +1,13 @@
+# Terraform local state and cache (keep evidence/plan.json)
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# Plan files and local vars (may contain account-specific values)
+tfplan
+tfplan*
+terraform.tfvars
+
+# OS / editor
+.DS_Store
+Thumbs.db

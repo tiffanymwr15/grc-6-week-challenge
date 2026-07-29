@@ -1,0 +1,4500 @@
+{
+  "Findings": [
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:000000000000:security-control/Config.1/finding/e3f3a25e-5cab-4f68-aeec-3be17c9f2093",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "us-east-1",
+      "GeneratorId": "security-control/Config.1",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-07-03T20:52:02.963Z",
+      "LastObservedAt": "2026-07-29T20:35:57.711Z",
+      "CreatedAt": "2026-04-03T20:49:02.452Z",
+      "UpdatedAt": "2026-07-29T20:35:57.711Z",
+      "Severity": {
+        "Label": "INFORMATIONAL",
+        "Normalized": 0,
+        "Original": "INFORMATIONAL"
+      },
+      "Title": "AWS Config should be enabled and use the service-linked role for resource recording",
+      "Description": "This control checks whether AWS Config is enabled in your account in the current AWS Region, records all resources that correspond to controls that are enabled in the current Region, and uses the service-linked AWS Config role.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/Config.1/remediation"
+        }
+      },
+      "ProductFields": {
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:iam::000000000000:root",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:us-east-1::product/aws/securityhub/arn:aws:securityhub:us-east-1:000000000000:security-control/Config.1/finding/e3f3a25e-5cab-4f68-aeec-3be17c9f2093",
+        "PreviousComplianceStatus": "PASSED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsAccount",
+          "Id": "AWS::::Account:000000000000",
+          "Partition": "aws",
+          "Region": "us-east-1"
+        }
+      ],
+      "Compliance": {
+        "Status": "PASSED",
+        "RelatedRequirements": [
+          "CIS AWS Foundations Benchmark v1.2.0/2.5",
+          "NIST.800-53.r5 CM-3",
+          "NIST.800-53.r5 CM-6(1)",
+          "NIST.800-53.r5 CM-8",
+          "NIST.800-53.r5 CM-8(2)"
+        ],
+        "StatusReasons": [
+          {
+            "ReasonCode": "CONFIG_RECORDER_SERVICE_LINKED",
+            "Description": "AWS Config is recording all required resources using the service-linked recorder created by AWS Security Hub."
+          }
+        ],
+        "SecurityControlId": "Config.1",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "ruleset/cis-aws-foundations-benchmark/v/1.2.0"
+          },
+          {
+            "StandardsId": "standards/nist-800-53/v/5.0.0"
+          }
+        ],
+        "SecurityControlParameters": [
+          {
+            "Name": "includeConfigServiceLinkedRoleCheck",
+            "Value": [
+              "true"
+            ]
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "RESOLVED"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "INFORMATIONAL",
+          "Original": "INFORMATIONAL"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T20:36:17.976Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:000000000000:security-control/CloudTrail.6/finding/3b3e6a75-fca6-4ed6-9105-8fb20f1654d6",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "us-east-1",
+      "GeneratorId": "security-control/CloudTrail.6",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-06-19T08:55:53.043Z",
+      "LastObservedAt": "2026-07-29T20:35:54.672Z",
+      "CreatedAt": "2026-06-19T08:55:53.043Z",
+      "UpdatedAt": "2026-07-29T20:35:54.672Z",
+      "Severity": {
+        "Label": "INFORMATIONAL",
+        "Normalized": 0,
+        "Original": "INFORMATIONAL"
+      },
+      "Title": "Ensure the S3 bucket used to store CloudTrail logs is not publicly accessible",
+      "Description": "CloudTrail logs a record of every API call made in your account. These log files are stored in an S3 bucket. CIS recommends that the S3 bucket policy, or access control list (ACL), applied to the S3 bucket that CloudTrail logs to prevents public access to the CloudTrail logs. Allowing public access to CloudTrail log content might aid an adversary in identifying weaknesses in the affected account's use or configuration.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/CloudTrail.6/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-s3-bucket-public-read-prohibited-e62df7c0",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "RelatedAWSResources:1/name": "securityhub-s3-bucket-public-write-prohibited-79253a63",
+        "RelatedAWSResources:1/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:s3:::acme-health-intake-cloudtrail-f88cc5df",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:us-east-1::product/aws/securityhub/arn:aws:securityhub:us-east-1:000000000000:security-control/CloudTrail.6/finding/3b3e6a75-fca6-4ed6-9105-8fb20f1654d6",
+        "PreviousComplianceStatus": "PASSED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsS3Bucket",
+          "Id": "arn:aws:s3:::acme-health-intake-cloudtrail-f88cc5df",
+          "Partition": "aws",
+          "Region": "us-east-1",
+          "Tags": {
+            "Project": "acme-health-intake",
+            "ManagedBy": "terraform",
+            "DataClass": "phi",
+            "Workload": "patient-intake-api"
+          }
+        }
+      ],
+      "Compliance": {
+        "Status": "PASSED",
+        "RelatedRequirements": [
+          "CIS AWS Foundations Benchmark v1.2.0/2.3"
+        ],
+        "SecurityControlId": "CloudTrail.6",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "ruleset/cis-aws-foundations-benchmark/v/1.2.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "RESOLVED"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "INFORMATIONAL",
+          "Original": "INFORMATIONAL"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T20:36:03.804Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:000000000000:security-control/CloudWatch.8/finding/b4c61a8e-cf02-46fa-99ac-ed831b018236",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "us-east-1",
+      "GeneratorId": "security-control/CloudWatch.8",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-04-03T20:49:01.390Z",
+      "LastObservedAt": "2026-07-29T20:35:50.010Z",
+      "CreatedAt": "2026-04-03T20:49:01.390Z",
+      "UpdatedAt": "2026-07-29T20:35:50.010Z",
+      "Severity": {
+        "Label": "LOW",
+        "Normalized": 1,
+        "Original": "LOW"
+      },
+      "Title": "Ensure a log metric filter and alarm exist for S3 bucket policy changes",
+      "Description": "Real-time monitoring of API calls can be achieved by directing CloudTrail Logs to CloudWatch Logs and establishing corresponding metric filters and alarms. It is recommended that a metric filter and alarm be established for changes to S3 bucket policies.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/CloudWatch.8/remediation"
+        }
+      },
+      "ProductFields": {
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "aws/securityhub/annotation": "Multi region CloudTrail with the required configuration does not exist in the account",
+        "Resources:0/Id": "arn:aws:iam::000000000000:root",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:us-east-1::product/aws/securityhub/arn:aws:securityhub:us-east-1:000000000000:security-control/CloudWatch.8/finding/b4c61a8e-cf02-46fa-99ac-ed831b018236",
+        "PreviousComplianceStatus": "FAILED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsAccount",
+          "Id": "AWS::::Account:000000000000",
+          "Partition": "aws",
+          "Region": "us-east-1"
+        }
+      ],
+      "Compliance": {
+        "Status": "FAILED",
+        "RelatedRequirements": [
+          "CIS AWS Foundations Benchmark v1.2.0/3.8"
+        ],
+        "StatusReasons": [
+          {
+            "ReasonCode": "CLOUDTRAIL_MULTI_REGION_NOT_PRESENT",
+            "Description": "Multi region CloudTrail with the required configuration does not exist in the account"
+          }
+        ],
+        "SecurityControlId": "CloudWatch.8",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "ruleset/cis-aws-foundations-benchmark/v/1.2.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "NEW"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "LOW",
+          "Original": "LOW"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T20:36:04.131Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:000000000000:security-control/CloudWatch.5/finding/d9ec4955-5295-43db-9be2-14eb37be9cd1",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "us-east-1",
+      "GeneratorId": "security-control/CloudWatch.5",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-04-03T20:49:01.308Z",
+      "LastObservedAt": "2026-07-29T20:35:49.865Z",
+      "CreatedAt": "2026-04-03T20:49:01.308Z",
+      "UpdatedAt": "2026-07-29T20:35:49.865Z",
+      "Severity": {
+        "Label": "LOW",
+        "Normalized": 1,
+        "Original": "LOW"
+      },
+      "Title": "Ensure a log metric filter and alarm exist for CloudTrail configuration changes",
+      "Description": "Real-time monitoring of API calls can be achieved by directing CloudTrail Logs to CloudWatch Logs and establishing corresponding metric filters and alarms. It is recommended that a metric filter and alarm be established for detecting changes to CloudTrail's configurations.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/CloudWatch.5/remediation"
+        }
+      },
+      "ProductFields": {
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "aws/securityhub/annotation": "Multi region CloudTrail with the required configuration does not exist in the account",
+        "Resources:0/Id": "arn:aws:iam::000000000000:root",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:us-east-1::product/aws/securityhub/arn:aws:securityhub:us-east-1:000000000000:security-control/CloudWatch.5/finding/d9ec4955-5295-43db-9be2-14eb37be9cd1",
+        "PreviousComplianceStatus": "FAILED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsAccount",
+          "Id": "AWS::::Account:000000000000",
+          "Partition": "aws",
+          "Region": "us-east-1"
+        }
+      ],
+      "Compliance": {
+        "Status": "FAILED",
+        "RelatedRequirements": [
+          "CIS AWS Foundations Benchmark v1.2.0/3.5"
+        ],
+        "StatusReasons": [
+          {
+            "ReasonCode": "CLOUDTRAIL_MULTI_REGION_NOT_PRESENT",
+            "Description": "Multi region CloudTrail with the required configuration does not exist in the account"
+          }
+        ],
+        "SecurityControlId": "CloudWatch.5",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "ruleset/cis-aws-foundations-benchmark/v/1.2.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "NEW"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "LOW",
+          "Original": "LOW"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T20:36:04.188Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:000000000000:security-control/CloudWatch.1/finding/71ab9aaa-f4e0-47d2-891a-4ff5f89e7749",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "us-east-1",
+      "GeneratorId": "security-control/CloudWatch.1",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-04-03T20:49:01.294Z",
+      "LastObservedAt": "2026-07-29T20:35:49.853Z",
+      "CreatedAt": "2026-04-03T20:49:01.294Z",
+      "UpdatedAt": "2026-07-29T20:35:49.853Z",
+      "Severity": {
+        "Label": "LOW",
+        "Normalized": 1,
+        "Original": "LOW"
+      },
+      "Title": "A log metric filter and alarm should exist for usage of the \"root\" user",
+      "Description": "This control checks for the CloudWatch metric filters using the following pattern { $.userIdentity.type = \"Root\" && $.userIdentity.invokedBy NOT EXISTS && $.eventType != \"AwsServiceEvent\" } It checks that the log group name is configured for use with active multi-region CloudTrail, that there is at least one Event Selector for a Trail with IncludeManagementEvents set to true and ReadWriteType set to All, and that there is at least one active subscriber to an SNS topic associated with the alarm.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/CloudWatch.1/remediation"
+        }
+      },
+      "ProductFields": {
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "aws/securityhub/annotation": "Multi region CloudTrail with the required configuration does not exist in the account",
+        "Resources:0/Id": "arn:aws:iam::000000000000:root",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:us-east-1::product/aws/securityhub/arn:aws:securityhub:us-east-1:000000000000:security-control/CloudWatch.1/finding/71ab9aaa-f4e0-47d2-891a-4ff5f89e7749",
+        "PreviousComplianceStatus": "FAILED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsAccount",
+          "Id": "AWS::::Account:000000000000",
+          "Partition": "aws",
+          "Region": "us-east-1"
+        }
+      ],
+      "Compliance": {
+        "Status": "FAILED",
+        "RelatedRequirements": [
+          "CIS AWS Foundations Benchmark v1.2.0/1.1",
+          "CIS AWS Foundations Benchmark v1.2.0/3.3"
+        ],
+        "StatusReasons": [
+          {
+            "ReasonCode": "CLOUDTRAIL_MULTI_REGION_NOT_PRESENT",
+            "Description": "Multi region CloudTrail with the required configuration does not exist in the account"
+          }
+        ],
+        "SecurityControlId": "CloudWatch.1",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "ruleset/cis-aws-foundations-benchmark/v/1.2.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "NEW"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "LOW",
+          "Original": "LOW"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T20:35:59.584Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:000000000000:security-control/CloudWatch.3/finding/5d013bc9-6fa8-40d8-9c64-e7cbf90bfe30",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "us-east-1",
+      "GeneratorId": "security-control/CloudWatch.3",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-04-03T20:49:01.287Z",
+      "LastObservedAt": "2026-07-29T20:35:49.848Z",
+      "CreatedAt": "2026-04-03T20:49:01.287Z",
+      "UpdatedAt": "2026-07-29T20:35:49.848Z",
+      "Severity": {
+        "Label": "LOW",
+        "Normalized": 1,
+        "Original": "LOW"
+      },
+      "Title": "Ensure a log metric filter and alarm exist for Management Console sign-in without MFA",
+      "Description": "Real-time monitoring of API calls can be achieved by directing CloudTrail Logs to CloudWatch Logs and establishing corresponding metric filters and alarms. It is recommended that a metric filter and alarm be established for console logins that are not protected by multi-factor authentication (MFA).",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/CloudWatch.3/remediation"
+        }
+      },
+      "ProductFields": {
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "aws/securityhub/annotation": "Multi region CloudTrail with the required configuration does not exist in the account",
+        "Resources:0/Id": "arn:aws:iam::000000000000:root",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:us-east-1::product/aws/securityhub/arn:aws:securityhub:us-east-1:000000000000:security-control/CloudWatch.3/finding/5d013bc9-6fa8-40d8-9c64-e7cbf90bfe30",
+        "PreviousComplianceStatus": "FAILED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsAccount",
+          "Id": "AWS::::Account:000000000000",
+          "Partition": "aws",
+          "Region": "us-east-1"
+        }
+      ],
+      "Compliance": {
+        "Status": "FAILED",
+        "RelatedRequirements": [
+          "CIS AWS Foundations Benchmark v1.2.0/3.2"
+        ],
+        "StatusReasons": [
+          {
+            "ReasonCode": "CLOUDTRAIL_MULTI_REGION_NOT_PRESENT",
+            "Description": "Multi region CloudTrail with the required configuration does not exist in the account"
+          }
+        ],
+        "SecurityControlId": "CloudWatch.3",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "ruleset/cis-aws-foundations-benchmark/v/1.2.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "NEW"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "LOW",
+          "Original": "LOW"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T20:36:02.280Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:000000000000:security-control/CloudWatch.13/finding/2f4681db-4667-4d3d-8974-28ab174391ef",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "us-east-1",
+      "GeneratorId": "security-control/CloudWatch.13",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-04-03T20:49:01.275Z",
+      "LastObservedAt": "2026-07-29T20:35:49.835Z",
+      "CreatedAt": "2026-04-03T20:49:01.275Z",
+      "UpdatedAt": "2026-07-29T20:35:49.835Z",
+      "Severity": {
+        "Label": "LOW",
+        "Normalized": 1,
+        "Original": "LOW"
+      },
+      "Title": "Ensure a log metric filter and alarm exist for route table changes",
+      "Description": "Real-time monitoring of API calls can be achieved by directing CloudTrail Logs to CloudWatch Logs and establishing corresponding metric filters and alarms. Routing tables are used to route network traffic between subnets and to network gateways. It is recommended that a metric filter and alarm be established for changes to route tables.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/CloudWatch.13/remediation"
+        }
+      },
+      "ProductFields": {
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "aws/securityhub/annotation": "Multi region CloudTrail with the required configuration does not exist in the account",
+        "Resources:0/Id": "arn:aws:iam::000000000000:root",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:us-east-1::product/aws/securityhub/arn:aws:securityhub:us-east-1:000000000000:security-control/CloudWatch.13/finding/2f4681db-4667-4d3d-8974-28ab174391ef",
+        "PreviousComplianceStatus": "FAILED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsAccount",
+          "Id": "AWS::::Account:000000000000",
+          "Partition": "aws",
+          "Region": "us-east-1"
+        }
+      ],
+      "Compliance": {
+        "Status": "FAILED",
+        "RelatedRequirements": [
+          "CIS AWS Foundations Benchmark v1.2.0/3.13"
+        ],
+        "StatusReasons": [
+          {
+            "ReasonCode": "CLOUDTRAIL_MULTI_REGION_NOT_PRESENT",
+            "Description": "Multi region CloudTrail with the required configuration does not exist in the account"
+          }
+        ],
+        "SecurityControlId": "CloudWatch.13",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "ruleset/cis-aws-foundations-benchmark/v/1.2.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "NEW"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "LOW",
+          "Original": "LOW"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T20:36:00.780Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:000000000000:security-control/CloudWatch.12/finding/ec28b485-4a3e-4c38-b97a-0795693e6456",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "us-east-1",
+      "GeneratorId": "security-control/CloudWatch.12",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-04-03T20:49:01.268Z",
+      "LastObservedAt": "2026-07-29T20:35:49.829Z",
+      "CreatedAt": "2026-04-03T20:49:01.268Z",
+      "UpdatedAt": "2026-07-29T20:35:49.829Z",
+      "Severity": {
+        "Label": "LOW",
+        "Normalized": 1,
+        "Original": "LOW"
+      },
+      "Title": "Ensure a log metric filter and alarm exist for changes to network gateways",
+      "Description": "Real-time monitoring of API calls can be achieved by directing CloudTrail Logs to CloudWatch Logs and establishing corresponding metric filters and alarms. Network gateways are required to send/receive traffic to a destination outside of a VPC. It is recommended that a metric filter and alarm be established for changes to network gateways.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/CloudWatch.12/remediation"
+        }
+      },
+      "ProductFields": {
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "aws/securityhub/annotation": "Multi region CloudTrail with the required configuration does not exist in the account",
+        "Resources:0/Id": "arn:aws:iam::000000000000:root",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:us-east-1::product/aws/securityhub/arn:aws:securityhub:us-east-1:000000000000:security-control/CloudWatch.12/finding/ec28b485-4a3e-4c38-b97a-0795693e6456",
+        "PreviousComplianceStatus": "FAILED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsAccount",
+          "Id": "AWS::::Account:000000000000",
+          "Partition": "aws",
+          "Region": "us-east-1"
+        }
+      ],
+      "Compliance": {
+        "Status": "FAILED",
+        "RelatedRequirements": [
+          "CIS AWS Foundations Benchmark v1.2.0/3.12"
+        ],
+        "StatusReasons": [
+          {
+            "ReasonCode": "CLOUDTRAIL_MULTI_REGION_NOT_PRESENT",
+            "Description": "Multi region CloudTrail with the required configuration does not exist in the account"
+          }
+        ],
+        "SecurityControlId": "CloudWatch.12",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "ruleset/cis-aws-foundations-benchmark/v/1.2.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "NEW"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "LOW",
+          "Original": "LOW"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T20:35:53.589Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:000000000000:security-control/S3.9/finding/c71ee43a-85b9-454f-bcd5-05abb5d749c4",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "us-east-1",
+      "GeneratorId": "security-control/S3.9",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-07-29T20:28:24.309Z",
+      "LastObservedAt": "2026-07-29T20:28:24.309Z",
+      "CreatedAt": "2026-07-29T20:29:24.413Z",
+      "UpdatedAt": "2026-07-29T20:29:24.413Z",
+      "Severity": {
+        "Label": "MEDIUM",
+        "Normalized": 40,
+        "Original": "MEDIUM"
+      },
+      "Title": "S3 general purpose buckets should have server access logging enabled",
+      "Description": "This control checks whether server access logging is enabled for an Amazon S3 general purpose bucket. The control fails if server access logging isn't enabled. When logging is enabled, Amazon S3 delivers access logs for a source bucket to a chosen target bucket. The target bucket must be in the same AWS Region as the source bucket and must not have a default retention period configured. The target logging bucket does not need to have server access logging enabled, and you should suppress findings for this bucket.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/S3.9/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-s3-bucket-logging-enabled-8a017f05",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:s3:::grc-challenge-dev-ctlogs-bd72c573",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:us-east-1::product/aws/securityhub/arn:aws:securityhub:us-east-1:000000000000:security-control/S3.9/finding/c71ee43a-85b9-454f-bcd5-05abb5d749c4"
+      },
+      "Resources": [
+        {
+          "Type": "AwsS3Bucket",
+          "Id": "arn:aws:s3:::grc-challenge-dev-ctlogs-bd72c573",
+          "Partition": "aws",
+          "Region": "us-east-1",
+          "Tags": {
+            "Project": "grc-challenge",
+            "ManagedBy": "terraform",
+            "Environment": "dev",
+            "ComplianceScope": "week-5-monitoring-baseline"
+          },
+          "Details": {
+            "AwsS3Bucket": {
+              "OwnerId": "2943b78cb950688352af1e4bcfe2bf8e76c8374e5860a997aabdd8079d9c58b9",
+              "CreatedAt": "2026-07-29T20:25:45.000Z",
+              "Name": "grc-challenge-dev-ctlogs-bd72c573"
+            }
+          }
+        }
+      ],
+      "Compliance": {
+        "Status": "FAILED",
+        "RelatedRequirements": [
+          "NIST.800-53.r5 AC-2(4)",
+          "NIST.800-53.r5 AC-4(26)",
+          "NIST.800-53.r5 AC-6(9)",
+          "NIST.800-53.r5 AU-10",
+          "NIST.800-53.r5 AU-12",
+          "NIST.800-53.r5 AU-2",
+          "NIST.800-53.r5 AU-3",
+          "NIST.800-53.r5 AU-6(3)",
+          "NIST.800-53.r5 AU-6(4)",
+          "NIST.800-53.r5 CA-7",
+          "NIST.800-53.r5 SC-7(9)",
+          "NIST.800-53.r5 SI-3(8)",
+          "NIST.800-53.r5 SI-4(20)",
+          "NIST.800-53.r5 SI-7(8)"
+        ],
+        "SecurityControlId": "S3.9",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "standards/nist-800-53/v/5.0.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "NEW"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "MEDIUM",
+          "Original": "MEDIUM"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T20:29:39.126Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:000000000000:security-control/S3.3/finding/a4a7f75b-4b7c-4029-95fe-2b350da0743a",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "us-east-1",
+      "GeneratorId": "security-control/S3.3",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Effects/Data Exposure"
+      ],
+      "FirstObservedAt": "2026-07-29T20:28:24.404Z",
+      "LastObservedAt": "2026-07-29T20:28:24.404Z",
+      "CreatedAt": "2026-07-29T20:28:52.911Z",
+      "UpdatedAt": "2026-07-29T20:28:52.911Z",
+      "Severity": {
+        "Label": "INFORMATIONAL",
+        "Normalized": 0,
+        "Original": "INFORMATIONAL"
+      },
+      "Title": "S3 general purpose buckets should block public write access",
+      "Description": "This control checks whether an Amazon S3 general purpose bucket permits public write access. It evaluates the block public access settings, the bucket policy, and the bucket access control list (ACL). The control fails if the bucket permits public write access.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/S3.3/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-s3-bucket-public-write-prohibited-79253a63",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:s3:::grc-challenge-dev-ctlogs-bd72c573",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:us-east-1::product/aws/securityhub/arn:aws:securityhub:us-east-1:000000000000:security-control/S3.3/finding/a4a7f75b-4b7c-4029-95fe-2b350da0743a"
+      },
+      "Resources": [
+        {
+          "Type": "AwsS3Bucket",
+          "Id": "arn:aws:s3:::grc-challenge-dev-ctlogs-bd72c573",
+          "Partition": "aws",
+          "Region": "us-east-1",
+          "Tags": {
+            "Project": "grc-challenge",
+            "ManagedBy": "terraform",
+            "Environment": "dev",
+            "ComplianceScope": "week-5-monitoring-baseline"
+          },
+          "Details": {
+            "AwsS3Bucket": {
+              "OwnerId": "2943b78cb950688352af1e4bcfe2bf8e76c8374e5860a997aabdd8079d9c58b9",
+              "CreatedAt": "2026-07-29T20:25:45.000Z",
+              "Name": "grc-challenge-dev-ctlogs-bd72c573"
+            }
+          }
+        }
+      ],
+      "Compliance": {
+        "Status": "PASSED",
+        "RelatedRequirements": [
+          "NIST.800-53.r5 AC-21",
+          "NIST.800-53.r5 AC-3",
+          "NIST.800-53.r5 AC-3(7)",
+          "NIST.800-53.r5 AC-4",
+          "NIST.800-53.r5 AC-4(21)",
+          "NIST.800-53.r5 AC-6",
+          "NIST.800-53.r5 SC-7",
+          "NIST.800-53.r5 SC-7(11)",
+          "NIST.800-53.r5 SC-7(16)",
+          "NIST.800-53.r5 SC-7(20)",
+          "NIST.800-53.r5 SC-7(21)",
+          "NIST.800-53.r5 SC-7(3)",
+          "NIST.800-53.r5 SC-7(4)",
+          "NIST.800-53.r5 SC-7(9)"
+        ],
+        "SecurityControlId": "S3.3",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "standards/nist-800-53/v/5.0.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "RESOLVED"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "INFORMATIONAL",
+          "Original": "INFORMATIONAL"
+        },
+        "Types": [
+          "Effects/Data Exposure"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T20:29:03.578Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:000000000000:security-control/S3.2/finding/9533538b-859e-4247-9ca3-8ad01147fb47",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "us-east-1",
+      "GeneratorId": "security-control/S3.2",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Effects/Data Exposure"
+      ],
+      "FirstObservedAt": "2026-07-29T20:28:24.353Z",
+      "LastObservedAt": "2026-07-29T20:28:24.353Z",
+      "CreatedAt": "2026-07-29T20:28:39.191Z",
+      "UpdatedAt": "2026-07-29T20:28:39.191Z",
+      "Severity": {
+        "Label": "INFORMATIONAL",
+        "Normalized": 0,
+        "Original": "INFORMATIONAL"
+      },
+      "Title": "S3 general purpose buckets should block public read access",
+      "Description": "This control checks whether an Amazon S3 general purpose bucket permits public read access. It evaluates the block public access settings, the bucket policy, and the bucket access control list (ACL). The control fails if the bucket permits public read access.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/S3.2/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-s3-bucket-public-read-prohibited-e62df7c0",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:s3:::grc-challenge-dev-ctlogs-bd72c573",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:us-east-1::product/aws/securityhub/arn:aws:securityhub:us-east-1:000000000000:security-control/S3.2/finding/9533538b-859e-4247-9ca3-8ad01147fb47"
+      },
+      "Resources": [
+        {
+          "Type": "AwsS3Bucket",
+          "Id": "arn:aws:s3:::grc-challenge-dev-ctlogs-bd72c573",
+          "Partition": "aws",
+          "Region": "us-east-1",
+          "Tags": {
+            "Project": "grc-challenge",
+            "ManagedBy": "terraform",
+            "Environment": "dev",
+            "ComplianceScope": "week-5-monitoring-baseline"
+          },
+          "Details": {
+            "AwsS3Bucket": {
+              "OwnerId": "2943b78cb950688352af1e4bcfe2bf8e76c8374e5860a997aabdd8079d9c58b9",
+              "CreatedAt": "2026-07-29T20:25:45.000Z",
+              "Name": "grc-challenge-dev-ctlogs-bd72c573"
+            }
+          }
+        }
+      ],
+      "Compliance": {
+        "Status": "PASSED",
+        "RelatedRequirements": [
+          "NIST.800-53.r5 AC-21",
+          "NIST.800-53.r5 AC-3",
+          "NIST.800-53.r5 AC-3(7)",
+          "NIST.800-53.r5 AC-4",
+          "NIST.800-53.r5 AC-4(21)",
+          "NIST.800-53.r5 AC-6",
+          "NIST.800-53.r5 SC-7",
+          "NIST.800-53.r5 SC-7(11)",
+          "NIST.800-53.r5 SC-7(16)",
+          "NIST.800-53.r5 SC-7(20)",
+          "NIST.800-53.r5 SC-7(21)",
+          "NIST.800-53.r5 SC-7(3)",
+          "NIST.800-53.r5 SC-7(4)",
+          "NIST.800-53.r5 SC-7(9)"
+        ],
+        "SecurityControlId": "S3.2",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "standards/nist-800-53/v/5.0.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "RESOLVED"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "INFORMATIONAL",
+          "Original": "INFORMATIONAL"
+        },
+        "Types": [
+          "Effects/Data Exposure"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T20:28:47.991Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:ap-south-1:000000000000:security-control/KMS.2/finding/be81b761-4542-4baf-8f84-4ab4c284907b",
+      "ProductArn": "arn:aws:securityhub:ap-south-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "ap-south-1",
+      "GeneratorId": "security-control/KMS.2",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-06-08T18:05:59.612Z",
+      "LastObservedAt": "2026-06-08T18:05:59.612Z",
+      "CreatedAt": "2026-06-08T18:06:08.075Z",
+      "UpdatedAt": "2026-07-29T19:49:49.544Z",
+      "Severity": {
+        "Label": "INFORMATIONAL",
+        "Normalized": 0,
+        "Original": "INFORMATIONAL"
+      },
+      "Title": "IAM principals should not have IAM inline policies that allow decryption actions on all KMS keys",
+      "Description": "Checks whether the inline policies embedded in your IAM principals (Role/User/Group) allow the AWS Key Management Service (KMS) decryption actions on all KMS keys. This control fails if kms:Decrypt or kms:ReEncryptFrom actions are allowed on all KMS keys in an inline policy.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/KMS.2/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-iam-inline-policy-blocked-kms-actions-0f81e0ce",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:iam::000000000000:role/aws-service-role/sso.amazonaws.com/AWSServiceRoleForSSO",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:ap-south-1::product/aws/securityhub/arn:aws:securityhub:ap-south-1:000000000000:security-control/KMS.2/finding/be81b761-4542-4baf-8f84-4ab4c284907b",
+        "PreviousComplianceStatus": "PASSED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsIamRole",
+          "Id": "arn:aws:iam::000000000000:role/aws-service-role/sso.amazonaws.com/AWSServiceRoleForSSO",
+          "Partition": "aws",
+          "Region": "ap-south-1",
+          "Details": {
+            "AwsIamRole": {
+              "AssumeRolePolicyDocument": "%7B%22Version%22%3A%222012-10-17%22%2C%22Statement%22%3A%5B%7B%22Effect%22%3A%22Allow%22%2C%22Principal%22%3A%7B%22Service%22%3A%22sso.amazonaws.com%22%7D%2C%22Action%22%3A%22sts%3AAssumeRole%22%7D%5D%7D",
+              "AttachedManagedPolicies": [
+                {
+                  "PolicyName": "AWSSSOServiceRolePolicy",
+                  "PolicyArn": "arn:aws:iam::aws:policy/aws-service-role/AWSSSOServiceRolePolicy"
+                }
+              ],
+              "CreateDate": "2025-04-12T20:25:08.000Z",
+              "RoleId": "AROAREDACTED",
+              "RoleName": "AWSServiceRoleForSSO",
+              "Path": "/aws-service-role/sso.amazonaws.com/"
+            }
+          }
+        }
+      ],
+      "Compliance": {
+        "Status": "PASSED",
+        "SecurityControlId": "KMS.2",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "standards/aws-foundational-security-best-practices/v/1.0.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "RESOLVED"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "INFORMATIONAL",
+          "Original": "INFORMATIONAL"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T19:49:58.007Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:ap-south-1:000000000000:security-control/KMS.2/finding/73a0ae82-8a2d-4a24-b733-0c958cfc2ef4",
+      "ProductArn": "arn:aws:securityhub:ap-south-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "ap-south-1",
+      "GeneratorId": "security-control/KMS.2",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-06-08T18:05:59.360Z",
+      "LastObservedAt": "2026-06-16T02:08:37.352Z",
+      "CreatedAt": "2026-06-08T18:06:08.077Z",
+      "UpdatedAt": "2026-07-29T19:49:49.544Z",
+      "Severity": {
+        "Label": "INFORMATIONAL",
+        "Normalized": 0,
+        "Original": "INFORMATIONAL"
+      },
+      "Title": "IAM principals should not have IAM inline policies that allow decryption actions on all KMS keys",
+      "Description": "Checks whether the inline policies embedded in your IAM principals (Role/User/Group) allow the AWS Key Management Service (KMS) decryption actions on all KMS keys. This control fails if kms:Decrypt or kms:ReEncryptFrom actions are allowed on all KMS keys in an inline policy.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/KMS.2/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-iam-inline-policy-blocked-kms-actions-0f81e0ce",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:iam::000000000000:user/REDACTED_PROFILE",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:ap-south-1::product/aws/securityhub/arn:aws:securityhub:ap-south-1:000000000000:security-control/KMS.2/finding/73a0ae82-8a2d-4a24-b733-0c958cfc2ef4",
+        "PreviousComplianceStatus": "PASSED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsIamUser",
+          "Id": "arn:aws:iam::000000000000:user/REDACTED_PROFILE",
+          "Partition": "aws",
+          "Region": "ap-south-1",
+          "Details": {
+            "AwsIamUser": {
+              "AttachedManagedPolicies": [
+                {
+                  "PolicyName": "IAMFullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/IAMFullAccess"
+                },
+                {
+                  "PolicyName": "AmazonSESFullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AmazonSESFullAccess"
+                },
+                {
+                  "PolicyName": "AWSSecurityHubFullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AWSSecurityHubFullAccess"
+                },
+                {
+                  "PolicyName": "AWSMarketplaceManageSubscriptions",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AWSMarketplaceManageSubscriptions"
+                },
+                {
+                  "PolicyName": "AmazonS3FullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AmazonS3FullAccess"
+                },
+                {
+                  "PolicyName": "AmazonEventBridgeFullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AmazonEventBridgeFullAccess"
+                },
+                {
+                  "PolicyName": "AmazonBedrockFullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AmazonBedrockFullAccess"
+                },
+                {
+                  "PolicyName": "AWSCloudTrail_FullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AWSCloudTrail_FullAccess"
+                },
+                {
+                  "PolicyName": "AWSCloudFormationFullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AWSCloudFormationFullAccess"
+                },
+                {
+                  "PolicyName": "AWSLambda_FullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AWSLambda_FullAccess"
+                }
+              ],
+              "CreateDate": "2026-04-02T23:06:59.000Z",
+              "Path": "/",
+              "UserId": "AIDAREDACTED",
+              "UserName": "REDACTED_USER",
+              "UserPolicyList": [
+                {
+                  "PolicyName": "AllowDescribeRegions"
+                },
+                {
+                  "PolicyName": "OscalPipelineWorkshopRead"
+                },
+                {
+                  "PolicyName": "Website-Deployment"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "Compliance": {
+        "Status": "PASSED",
+        "SecurityControlId": "KMS.2",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "standards/aws-foundational-security-best-practices/v/1.0.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "RESOLVED"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "INFORMATIONAL",
+          "Original": "INFORMATIONAL"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T19:50:09.550Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:ap-south-1:000000000000:security-control/KMS.2/finding/beefad1d-8724-4f35-b03e-13236d25b992",
+      "ProductArn": "arn:aws:securityhub:ap-south-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "ap-south-1",
+      "GeneratorId": "security-control/KMS.2",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-06-08T18:05:58.756Z",
+      "LastObservedAt": "2026-06-08T18:05:58.756Z",
+      "CreatedAt": "2026-06-08T18:06:08.074Z",
+      "UpdatedAt": "2026-07-29T19:49:49.543Z",
+      "Severity": {
+        "Label": "INFORMATIONAL",
+        "Normalized": 0,
+        "Original": "INFORMATIONAL"
+      },
+      "Title": "IAM principals should not have IAM inline policies that allow decryption actions on all KMS keys",
+      "Description": "Checks whether the inline policies embedded in your IAM principals (Role/User/Group) allow the AWS Key Management Service (KMS) decryption actions on all KMS keys. This control fails if kms:Decrypt or kms:ReEncryptFrom actions are allowed on all KMS keys in an inline policy.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/KMS.2/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-iam-inline-policy-blocked-kms-actions-0f81e0ce",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:iam::000000000000:role/service-role/REDACTED_ROLE",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:ap-south-1::product/aws/securityhub/arn:aws:securityhub:ap-south-1:000000000000:security-control/KMS.2/finding/beefad1d-8724-4f35-b03e-13236d25b992",
+        "PreviousComplianceStatus": "PASSED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsIamRole",
+          "Id": "arn:aws:iam::000000000000:role/service-role/REDACTED_ROLE",
+          "Partition": "aws",
+          "Region": "ap-south-1",
+          "Details": {
+            "AwsIamRole": {
+              "AssumeRolePolicyDocument": "%7B%22Version%22%3A%222012-10-17%22%2C%22Statement%22%3A%5B%7B%22Effect%22%3A%22Allow%22%2C%22Principal%22%3A%7B%22Service%22%3A%22cloudtrail.amazonaws.com%22%7D%2C%22Action%22%3A%22sts%3AAssumeRole%22%7D%5D%7D",
+              "AttachedManagedPolicies": [
+                {
+                  "PolicyName": "Cloudtrail-CW-access-policy-AccountTrail-bd4e837a-0ff5-4b6e-9ae8-45df745d68f4",
+                  "PolicyArn": "arn:aws:iam::000000000000:policy/service-role/Cloudtrail-CW-access-policy-AccountTrail-bd4e837a-0ff5-4b6e-9ae8-45df745d68f4"
+                }
+              ],
+              "CreateDate": "2025-04-12T21:13:18.000Z",
+              "RoleId": "AROAREDACTED",
+              "RoleName": "REDACTED_ROLE",
+              "Path": "/service-role/"
+            }
+          }
+        }
+      ],
+      "Compliance": {
+        "Status": "PASSED",
+        "SecurityControlId": "KMS.2",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "standards/aws-foundational-security-best-practices/v/1.0.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "RESOLVED"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "INFORMATIONAL",
+          "Original": "INFORMATIONAL"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T19:50:15.736Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:ap-south-1:000000000000:security-control/KMS.2/finding/615e5414-a750-4b5e-9105-5bc888f32a22",
+      "ProductArn": "arn:aws:securityhub:ap-south-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "ap-south-1",
+      "GeneratorId": "security-control/KMS.2",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-06-08T18:06:00.609Z",
+      "LastObservedAt": "2026-06-08T18:06:00.609Z",
+      "CreatedAt": "2026-06-08T18:06:08.079Z",
+      "UpdatedAt": "2026-07-29T19:49:49.543Z",
+      "Severity": {
+        "Label": "INFORMATIONAL",
+        "Normalized": 0,
+        "Original": "INFORMATIONAL"
+      },
+      "Title": "IAM principals should not have IAM inline policies that allow decryption actions on all KMS keys",
+      "Description": "Checks whether the inline policies embedded in your IAM principals (Role/User/Group) allow the AWS Key Management Service (KMS) decryption actions on all KMS keys. This control fails if kms:Decrypt or kms:ReEncryptFrom actions are allowed on all KMS keys in an inline policy.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/KMS.2/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-iam-inline-policy-blocked-kms-actions-0f81e0ce",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:iam::000000000000:role/aws-service-role/access-analyzer.amazonaws.com/AWSServiceRoleForAccessAnalyzer",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:ap-south-1::product/aws/securityhub/arn:aws:securityhub:ap-south-1:000000000000:security-control/KMS.2/finding/615e5414-a750-4b5e-9105-5bc888f32a22",
+        "PreviousComplianceStatus": "PASSED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsIamRole",
+          "Id": "arn:aws:iam::000000000000:role/aws-service-role/access-analyzer.amazonaws.com/AWSServiceRoleForAccessAnalyzer",
+          "Partition": "aws",
+          "Region": "ap-south-1",
+          "Details": {
+            "AwsIamRole": {
+              "AssumeRolePolicyDocument": "%7B%22Version%22%3A%222012-10-17%22%2C%22Statement%22%3A%5B%7B%22Effect%22%3A%22Allow%22%2C%22Principal%22%3A%7B%22Service%22%3A%22access-analyzer.amazonaws.com%22%7D%2C%22Action%22%3A%22sts%3AAssumeRole%22%7D%5D%7D",
+              "AttachedManagedPolicies": [
+                {
+                  "PolicyName": "AccessAnalyzerServiceRolePolicy",
+                  "PolicyArn": "arn:aws:iam::aws:policy/aws-service-role/AccessAnalyzerServiceRolePolicy"
+                }
+              ],
+              "CreateDate": "2025-04-12T20:38:20.000Z",
+              "RoleId": "AROAREDACTED",
+              "RoleName": "AWSServiceRoleForAccessAnalyzer",
+              "Path": "/aws-service-role/access-analyzer.amazonaws.com/"
+            }
+          }
+        }
+      ],
+      "Compliance": {
+        "Status": "PASSED",
+        "SecurityControlId": "KMS.2",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "standards/aws-foundational-security-best-practices/v/1.0.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "RESOLVED"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "INFORMATIONAL",
+          "Original": "INFORMATIONAL"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T19:50:22.349Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:ap-south-1:000000000000:security-control/KMS.2/finding/848778e2-eab9-45dd-bb22-e84e4430c83d",
+      "ProductArn": "arn:aws:securityhub:ap-south-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "ap-south-1",
+      "GeneratorId": "security-control/KMS.2",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-06-19T01:10:26.464Z",
+      "LastObservedAt": "2026-06-19T01:10:26.464Z",
+      "CreatedAt": "2026-06-19T01:10:29.380Z",
+      "UpdatedAt": "2026-07-29T19:49:49.542Z",
+      "Severity": {
+        "Label": "INFORMATIONAL",
+        "Normalized": 0,
+        "Original": "INFORMATIONAL"
+      },
+      "Title": "IAM principals should not have IAM inline policies that allow decryption actions on all KMS keys",
+      "Description": "Checks whether the inline policies embedded in your IAM principals (Role/User/Group) allow the AWS Key Management Service (KMS) decryption actions on all KMS keys. This control fails if kms:Decrypt or kms:ReEncryptFrom actions are allowed on all KMS keys in an inline policy.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/KMS.2/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-iam-inline-policy-blocked-kms-actions-0f81e0ce",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:iam::000000000000:role/aws-service-role/ops.apigateway.amazonaws.com/AWSServiceRoleForAPIGateway",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:ap-south-1::product/aws/securityhub/arn:aws:securityhub:ap-south-1:000000000000:security-control/KMS.2/finding/848778e2-eab9-45dd-bb22-e84e4430c83d",
+        "PreviousComplianceStatus": "PASSED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsIamRole",
+          "Id": "arn:aws:iam::000000000000:role/aws-service-role/ops.apigateway.amazonaws.com/AWSServiceRoleForAPIGateway",
+          "Partition": "aws",
+          "Region": "ap-south-1",
+          "Details": {
+            "AwsIamRole": {
+              "AssumeRolePolicyDocument": "%7B%22Version%22%3A%222012-10-17%22%2C%22Statement%22%3A%5B%7B%22Effect%22%3A%22Allow%22%2C%22Principal%22%3A%7B%22Service%22%3A%22ops.apigateway.amazonaws.com%22%7D%2C%22Action%22%3A%22sts%3AAssumeRole%22%7D%5D%7D",
+              "AttachedManagedPolicies": [
+                {
+                  "PolicyName": "APIGatewayServiceRolePolicy",
+                  "PolicyArn": "arn:aws:iam::aws:policy/aws-service-role/APIGatewayServiceRolePolicy"
+                }
+              ],
+              "CreateDate": "2026-06-19T01:08:06.000Z",
+              "RoleId": "AROAREDACTED",
+              "RoleName": "AWSServiceRoleForAPIGateway",
+              "Path": "/aws-service-role/ops.apigateway.amazonaws.com/"
+            }
+          }
+        }
+      ],
+      "Compliance": {
+        "Status": "PASSED",
+        "SecurityControlId": "KMS.2",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "standards/aws-foundational-security-best-practices/v/1.0.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "RESOLVED"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "INFORMATIONAL",
+          "Original": "INFORMATIONAL"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T19:49:53.661Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:ap-south-1:000000000000:security-control/KMS.2/finding/74c22e34-ab71-4955-af5b-d959d0370290",
+      "ProductArn": "arn:aws:securityhub:ap-south-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "ap-south-1",
+      "GeneratorId": "security-control/KMS.2",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-06-14T18:24:16.963Z",
+      "LastObservedAt": "2026-06-22T00:32:56.346Z",
+      "CreatedAt": "2026-06-14T18:24:33.587Z",
+      "UpdatedAt": "2026-07-29T19:49:49.542Z",
+      "Severity": {
+        "Label": "INFORMATIONAL",
+        "Normalized": 0,
+        "Original": "INFORMATIONAL"
+      },
+      "Title": "IAM principals should not have IAM inline policies that allow decryption actions on all KMS keys",
+      "Description": "Checks whether the inline policies embedded in your IAM principals (Role/User/Group) allow the AWS Key Management Service (KMS) decryption actions on all KMS keys. This control fails if kms:Decrypt or kms:ReEncryptFrom actions are allowed on all KMS keys in an inline policy.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/KMS.2/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-iam-inline-policy-blocked-kms-actions-0f81e0ce",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:iam::000000000000:role/REDACTED_ROLE",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:ap-south-1::product/aws/securityhub/arn:aws:securityhub:ap-south-1:000000000000:security-control/KMS.2/finding/74c22e34-ab71-4955-af5b-d959d0370290",
+        "PreviousComplianceStatus": "PASSED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsIamRole",
+          "Id": "arn:aws:iam::000000000000:role/REDACTED_ROLE",
+          "Partition": "aws",
+          "Region": "ap-south-1",
+          "Details": {
+            "AwsIamRole": {
+              "AssumeRolePolicyDocument": "%7B%22Version%22%3A%222012-10-17%22%2C%22Statement%22%3A%5B%7B%22Effect%22%3A%22Allow%22%2C%22Principal%22%3A%7B%22Federated%22%3A%22arn%3Aaws%3Aiam%3A%3A000000000000%3Aoidc-provider%2Ftoken.actions.githubusercontent.com%22%7D%2C%22Action%22%3A%22sts%3AAssumeRoleWithWebIdentity%22%2C%22Condition%22%3A%7B%22StringEquals%22%3A%7B%22token.actions.githubusercontent.com%3Aaud%22%3A%22sts.amazonaws.com%22%7D%2C%22StringLike%22%3A%7B%22token.actions.githubusercontent.com%3Asub%22%3A%22repo%3Atiffanymwr15%2Fcgep-app-starter%3A%2A%22%7D%7D%7D%5D%7D",
+              "AttachedManagedPolicies": [
+                {
+                  "PolicyName": "AdministratorAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+                },
+                {
+                  "PolicyName": "ReadOnlyAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/ReadOnlyAccess"
+                }
+              ],
+              "CreateDate": "2026-06-14T18:23:50.000Z",
+              "RoleId": "AROAREDACTED",
+              "RoleName": "REDACTED_ROLE",
+              "RolePolicyList": [
+                {
+                  "PolicyName": "vault-write"
+                }
+              ],
+              "Path": "/"
+            }
+          }
+        }
+      ],
+      "Compliance": {
+        "Status": "PASSED",
+        "SecurityControlId": "KMS.2",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "standards/aws-foundational-security-best-practices/v/1.0.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "RESOLVED"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "INFORMATIONAL",
+          "Original": "INFORMATIONAL"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T19:49:56.986Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:ap-south-1:000000000000:security-control/KMS.2/finding/432f8f6b-ec7f-428d-9ed4-7d9f78f2767a",
+      "ProductArn": "arn:aws:securityhub:ap-south-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "ap-south-1",
+      "GeneratorId": "security-control/KMS.2",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-06-08T18:05:58.250Z",
+      "LastObservedAt": "2026-06-08T18:05:58.250Z",
+      "CreatedAt": "2026-06-08T18:06:08.073Z",
+      "UpdatedAt": "2026-07-29T19:49:49.541Z",
+      "Severity": {
+        "Label": "INFORMATIONAL",
+        "Normalized": 0,
+        "Original": "INFORMATIONAL"
+      },
+      "Title": "IAM principals should not have IAM inline policies that allow decryption actions on all KMS keys",
+      "Description": "Checks whether the inline policies embedded in your IAM principals (Role/User/Group) allow the AWS Key Management Service (KMS) decryption actions on all KMS keys. This control fails if kms:Decrypt or kms:ReEncryptFrom actions are allowed on all KMS keys in an inline policy.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/KMS.2/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-iam-inline-policy-blocked-kms-actions-0f81e0ce",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:iam::000000000000:role/aws-service-role/malware-protection.guardduty.amazonaws.com/AWSServiceRoleForAmazonGuardDutyMalwareProtection",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:ap-south-1::product/aws/securityhub/arn:aws:securityhub:ap-south-1:000000000000:security-control/KMS.2/finding/432f8f6b-ec7f-428d-9ed4-7d9f78f2767a",
+        "PreviousComplianceStatus": "PASSED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsIamRole",
+          "Id": "arn:aws:iam::000000000000:role/aws-service-role/malware-protection.guardduty.amazonaws.com/AWSServiceRoleForAmazonGuardDutyMalwareProtection",
+          "Partition": "aws",
+          "Region": "ap-south-1",
+          "Details": {
+            "AwsIamRole": {
+              "AssumeRolePolicyDocument": "%7B%22Version%22%3A%222012-10-17%22%2C%22Statement%22%3A%5B%7B%22Effect%22%3A%22Allow%22%2C%22Principal%22%3A%7B%22Service%22%3A%22malware-protection.guardduty.amazonaws.com%22%7D%2C%22Action%22%3A%22sts%3AAssumeRole%22%7D%5D%7D",
+              "AttachedManagedPolicies": [
+                {
+                  "PolicyName": "AmazonGuardDutyMalwareProtectionServiceRolePolicy",
+                  "PolicyArn": "arn:aws:iam::aws:policy/aws-service-role/AmazonGuardDutyMalwareProtectionServiceRolePolicy"
+                }
+              ],
+              "CreateDate": "2026-04-03T19:26:32.000Z",
+              "RoleId": "AROAREDACTED",
+              "RoleName": "AWSServiceRoleForAmazonGuardDutyMalwareProtection",
+              "Path": "/aws-service-role/malware-protection.guardduty.amazonaws.com/"
+            }
+          }
+        }
+      ],
+      "Compliance": {
+        "Status": "PASSED",
+        "SecurityControlId": "KMS.2",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "standards/aws-foundational-security-best-practices/v/1.0.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "RESOLVED"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "INFORMATIONAL",
+          "Original": "INFORMATIONAL"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T19:50:05.726Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:ap-south-1:000000000000:security-control/KMS.2/finding/259a9739-6079-426a-9cc7-74ff553616f8",
+      "ProductArn": "arn:aws:securityhub:ap-south-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "ap-south-1",
+      "GeneratorId": "security-control/KMS.2",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-06-08T18:05:57.341Z",
+      "LastObservedAt": "2026-06-08T18:05:57.341Z",
+      "CreatedAt": "2026-06-08T18:06:08.073Z",
+      "UpdatedAt": "2026-07-29T19:49:49.540Z",
+      "Severity": {
+        "Label": "INFORMATIONAL",
+        "Normalized": 0,
+        "Original": "INFORMATIONAL"
+      },
+      "Title": "IAM principals should not have IAM inline policies that allow decryption actions on all KMS keys",
+      "Description": "Checks whether the inline policies embedded in your IAM principals (Role/User/Group) allow the AWS Key Management Service (KMS) decryption actions on all KMS keys. This control fails if kms:Decrypt or kms:ReEncryptFrom actions are allowed on all KMS keys in an inline policy.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/KMS.2/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-iam-inline-policy-blocked-kms-actions-0f81e0ce",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:iam::000000000000:role/aws-service-role/support.amazonaws.com/AWSServiceRoleForSupport",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:ap-south-1::product/aws/securityhub/arn:aws:securityhub:ap-south-1:000000000000:security-control/KMS.2/finding/259a9739-6079-426a-9cc7-74ff553616f8",
+        "PreviousComplianceStatus": "PASSED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsIamRole",
+          "Id": "arn:aws:iam::000000000000:role/aws-service-role/support.amazonaws.com/AWSServiceRoleForSupport",
+          "Partition": "aws",
+          "Region": "ap-south-1",
+          "Details": {
+            "AwsIamRole": {
+              "AssumeRolePolicyDocument": "%7B%22Version%22%3A%222012-10-17%22%2C%22Statement%22%3A%5B%7B%22Effect%22%3A%22Allow%22%2C%22Principal%22%3A%7B%22Service%22%3A%22support.amazonaws.com%22%7D%2C%22Action%22%3A%22sts%3AAssumeRole%22%7D%5D%7D",
+              "AttachedManagedPolicies": [
+                {
+                  "PolicyName": "AWSSupportServiceRolePolicy",
+                  "PolicyArn": "arn:aws:iam::aws:policy/aws-service-role/AWSSupportServiceRolePolicy"
+                }
+              ],
+              "CreateDate": "2024-01-18T21:49:36.000Z",
+              "RoleId": "AROAREDACTED",
+              "RoleName": "AWSServiceRoleForSupport",
+              "Path": "/aws-service-role/support.amazonaws.com/"
+            }
+          }
+        }
+      ],
+      "Compliance": {
+        "Status": "PASSED",
+        "SecurityControlId": "KMS.2",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "standards/aws-foundational-security-best-practices/v/1.0.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "RESOLVED"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "INFORMATIONAL",
+          "Original": "INFORMATIONAL"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T19:49:59.629Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:ap-south-1:000000000000:security-control/IAM.2/finding/b8961029-3b5c-4290-993b-2285c3afbf64",
+      "ProductArn": "arn:aws:securityhub:ap-south-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "ap-south-1",
+      "GeneratorId": "security-control/IAM.2",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-06-08T18:20:58.905Z",
+      "LastObservedAt": "2026-06-08T18:20:58.905Z",
+      "CreatedAt": "2026-06-08T18:21:02.825Z",
+      "UpdatedAt": "2026-07-29T19:49:48.176Z",
+      "Severity": {
+        "Label": "INFORMATIONAL",
+        "Normalized": 0,
+        "Original": "INFORMATIONAL"
+      },
+      "Title": "IAM users should not have IAM policies attached",
+      "Description": "This AWS control checks that none of your IAM users have policies attached. Instead, IAM users must inherit permissions from IAM groups or roles.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/IAM.2/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-iam-user-no-policies-check-3e1f7f66",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:iam::000000000000:user/REDACTED_USER",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:ap-south-1::product/aws/securityhub/arn:aws:securityhub:ap-south-1:000000000000:security-control/IAM.2/finding/b8961029-3b5c-4290-993b-2285c3afbf64",
+        "PreviousComplianceStatus": "PASSED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsIamUser",
+          "Id": "arn:aws:iam::000000000000:user/REDACTED_USER",
+          "Partition": "aws",
+          "Region": "ap-south-1",
+          "Details": {
+            "AwsIamUser": {
+              "CreateDate": "2026-04-29T01:13:03.000Z",
+              "Path": "/",
+              "UserId": "AIDAREDACTED",
+              "UserName": "REDACTED_USER"
+            }
+          }
+        }
+      ],
+      "Compliance": {
+        "Status": "PASSED",
+        "RelatedRequirements": [
+          "CIS AWS Foundations Benchmark v1.2.0/1.16"
+        ],
+        "SecurityControlId": "IAM.2",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "ruleset/cis-aws-foundations-benchmark/v/1.2.0"
+          },
+          {
+            "StandardsId": "standards/aws-foundational-security-best-practices/v/1.0.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "RESOLVED"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "INFORMATIONAL",
+          "Original": "INFORMATIONAL"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T19:50:01.397Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:ap-south-1:000000000000:security-control/IAM.2/finding/f16492cb-3ecc-44ca-b5a0-5d231322a3ab",
+      "ProductArn": "arn:aws:securityhub:ap-south-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "ap-south-1",
+      "GeneratorId": "security-control/IAM.2",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-06-08T18:20:58.606Z",
+      "LastObservedAt": "2026-06-08T18:20:58.606Z",
+      "CreatedAt": "2026-06-08T18:21:02.826Z",
+      "UpdatedAt": "2026-07-29T19:49:48.175Z",
+      "Severity": {
+        "Label": "INFORMATIONAL",
+        "Normalized": 0,
+        "Original": "INFORMATIONAL"
+      },
+      "Title": "IAM users should not have IAM policies attached",
+      "Description": "This AWS control checks that none of your IAM users have policies attached. Instead, IAM users must inherit permissions from IAM groups or roles.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/IAM.2/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-iam-user-no-policies-check-3e1f7f66",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:iam::000000000000:user/REDACTED_USER",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:ap-south-1::product/aws/securityhub/arn:aws:securityhub:ap-south-1:000000000000:security-control/IAM.2/finding/f16492cb-3ecc-44ca-b5a0-5d231322a3ab",
+        "PreviousComplianceStatus": "PASSED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsIamUser",
+          "Id": "arn:aws:iam::000000000000:user/REDACTED_USER",
+          "Partition": "aws",
+          "Region": "ap-south-1",
+          "Details": {
+            "AwsIamUser": {
+              "CreateDate": "2026-04-29T01:31:51.000Z",
+              "Path": "/",
+              "UserId": "AIDAREDACTED",
+              "UserName": "REDACTED_USER"
+            }
+          }
+        }
+      ],
+      "Compliance": {
+        "Status": "PASSED",
+        "RelatedRequirements": [
+          "CIS AWS Foundations Benchmark v1.2.0/1.16"
+        ],
+        "SecurityControlId": "IAM.2",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "ruleset/cis-aws-foundations-benchmark/v/1.2.0"
+          },
+          {
+            "StandardsId": "standards/aws-foundational-security-best-practices/v/1.0.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "RESOLVED"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "INFORMATIONAL",
+          "Original": "INFORMATIONAL"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T19:50:10.137Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:ap-south-1:000000000000:security-control/EC2.15/finding/df085cdc-1d9d-4f4b-9803-c1325042576a",
+      "ProductArn": "arn:aws:securityhub:ap-south-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "ap-south-1",
+      "GeneratorId": "security-control/EC2.15",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-06-08T18:20:58.979Z",
+      "LastObservedAt": "2026-06-08T18:20:58.979Z",
+      "CreatedAt": "2026-06-08T18:21:11.387Z",
+      "UpdatedAt": "2026-07-29T19:49:36.790Z",
+      "Severity": {
+        "Label": "MEDIUM",
+        "Normalized": 40,
+        "Original": "MEDIUM"
+      },
+      "Title": "EC2 subnets should not automatically assign public IP addresses",
+      "Description": "This control checks whether an Amazon Virtual Private Cloud (Amazon VPC) subnet is configured to automatically assign public IP addresses. The control fails if the subnet is configured to automatically assign public IPv4 or IPv6 addresses.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/EC2.15/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-subnet-auto-assign-public-ip-disabled-d1d62b4e",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:ec2:ap-south-1:000000000000:subnet/subnet-05490f7dda1907268",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:ap-south-1::product/aws/securityhub/arn:aws:securityhub:ap-south-1:000000000000:security-control/EC2.15/finding/df085cdc-1d9d-4f4b-9803-c1325042576a",
+        "PreviousComplianceStatus": "FAILED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsEc2Subnet",
+          "Id": "arn:aws:ec2:ap-south-1:000000000000:subnet/subnet-05490f7dda1907268",
+          "Partition": "aws",
+          "Region": "ap-south-1",
+          "Details": {
+            "AwsEc2Subnet": {
+              "AssignIpv6AddressOnCreation": false,
+              "AvailabilityZone": "ap-south-1c",
+              "AvailabilityZoneId": "aps1-az2",
+              "AvailableIpAddressCount": 4091,
+              "CidrBlock": "172.31.16.0/20",
+              "DefaultForAz": true,
+              "MapPublicIpOnLaunch": true,
+              "OwnerId": "000000000000",
+              "State": "available",
+              "SubnetArn": "arn:aws:ec2:ap-south-1:000000000000:subnet/subnet-05490f7dda1907268",
+              "SubnetId": "subnet-05490f7dda1907268",
+              "VpcId": "vpc-02c4e604500099bc4"
+            }
+          }
+        }
+      ],
+      "Compliance": {
+        "Status": "FAILED",
+        "SecurityControlId": "EC2.15",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "standards/aws-foundational-security-best-practices/v/1.0.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "NEW"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "MEDIUM",
+          "Original": "MEDIUM"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T19:49:41.992Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:ap-south-1:000000000000:security-control/Athena.4/finding/9cd63d3a-dcc0-4c6e-ae8b-271aa3924f27",
+      "ProductArn": "arn:aws:securityhub:ap-south-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "ap-south-1",
+      "GeneratorId": "security-control/Athena.4",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-06-08T18:20:59.105Z",
+      "LastObservedAt": "2026-06-08T18:20:59.105Z",
+      "CreatedAt": "2026-06-08T18:21:11.388Z",
+      "UpdatedAt": "2026-07-29T19:49:36.789Z",
+      "Severity": {
+        "Label": "INFORMATIONAL",
+        "Normalized": 0,
+        "Original": "INFORMATIONAL"
+      },
+      "Title": "Athena workgroups should have logging enabled",
+      "Description": "This control checks whether an Amazon Athena workgroup has logging enabled. The control fails if the workgroup doesn't have logging enabled.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/Athena.4/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-athena-workgroup-logging-enabled-51fd829d",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:athena:ap-south-1:000000000000:workgroup/primary",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:ap-south-1::product/aws/securityhub/arn:aws:securityhub:ap-south-1:000000000000:security-control/Athena.4/finding/9cd63d3a-dcc0-4c6e-ae8b-271aa3924f27",
+        "PreviousComplianceStatus": "PASSED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsAthenaWorkGroup",
+          "Id": "arn:aws:athena:ap-south-1:000000000000:workgroup/primary",
+          "Partition": "aws",
+          "Region": "ap-south-1",
+          "Details": {
+            "AwsAthenaWorkGroup": {
+              "Name": "primary",
+              "State": "ENABLED"
+            }
+          }
+        }
+      ],
+      "Compliance": {
+        "Status": "PASSED",
+        "SecurityControlId": "Athena.4",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "standards/aws-foundational-security-best-practices/v/1.0.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "RESOLVED"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "INFORMATIONAL",
+          "Original": "INFORMATIONAL"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T19:49:51.965Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:000000000000:security-control/IAM.3/finding/60b2a7bb-514c-4afb-af7c-eced62da289b",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "us-east-1",
+      "GeneratorId": "security-control/IAM.3",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-07-03T17:57:46.866Z",
+      "LastObservedAt": "2026-07-29T18:33:35.639Z",
+      "CreatedAt": "2026-05-23T14:08:39.507Z",
+      "UpdatedAt": "2026-07-29T18:35:05.705Z",
+      "Severity": {
+        "Label": "INFORMATIONAL",
+        "Normalized": 0,
+        "Original": "INFORMATIONAL"
+      },
+      "Title": "IAM users' access keys should be rotated every 90 days or less",
+      "Description": "This AWS control checks whether the active access keys are rotated within 90 days.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/IAM.3/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-access-keys-rotated-1fe8282e",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:iam::000000000000:user/REDACTED_USER",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:us-east-1::product/aws/securityhub/arn:aws:securityhub:us-east-1:000000000000:security-control/IAM.3/finding/60b2a7bb-514c-4afb-af7c-eced62da289b",
+        "PreviousComplianceStatus": "PASSED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsIamUser",
+          "Id": "arn:aws:iam::000000000000:user/REDACTED_USER",
+          "Partition": "aws",
+          "Region": "us-east-1",
+          "Details": {
+            "AwsIamUser": {
+              "CreateDate": "2026-04-29T01:13:03.000Z",
+              "Path": "/",
+              "UserId": "AIDAREDACTED",
+              "UserName": "REDACTED_USER"
+            }
+          }
+        }
+      ],
+      "Compliance": {
+        "Status": "PASSED",
+        "RelatedRequirements": [
+          "CIS AWS Foundations Benchmark v1.2.0/1.4"
+        ],
+        "SecurityControlId": "IAM.3",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "ruleset/cis-aws-foundations-benchmark/v/1.2.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "RESOLVED"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "INFORMATIONAL",
+          "Original": "INFORMATIONAL"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T18:35:24.503Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:000000000000:security-control/IAM.3/finding/2e1b98e0-dda0-4927-a861-85965bf7b9b9",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "us-east-1",
+      "GeneratorId": "security-control/IAM.3",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-07-03T17:57:46.866Z",
+      "LastObservedAt": "2026-07-29T18:33:35.639Z",
+      "CreatedAt": "2026-06-19T03:09:56.012Z",
+      "UpdatedAt": "2026-07-29T18:35:05.705Z",
+      "Severity": {
+        "Label": "INFORMATIONAL",
+        "Normalized": 0,
+        "Original": "INFORMATIONAL"
+      },
+      "Title": "IAM users' access keys should be rotated every 90 days or less",
+      "Description": "This AWS control checks whether the active access keys are rotated within 90 days.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/IAM.3/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-access-keys-rotated-1fe8282e",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:iam::000000000000:user/REDACTED_USER",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:us-east-1::product/aws/securityhub/arn:aws:securityhub:us-east-1:000000000000:security-control/IAM.3/finding/2e1b98e0-dda0-4927-a861-85965bf7b9b9",
+        "PreviousComplianceStatus": "PASSED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsIamUser",
+          "Id": "arn:aws:iam::000000000000:user/REDACTED_USER",
+          "Partition": "aws",
+          "Region": "us-east-1",
+          "Details": {
+            "AwsIamUser": {
+              "AttachedManagedPolicies": [
+                {
+                  "PolicyName": "AmazonAPIGatewayAdministrator",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AmazonAPIGatewayAdministrator"
+                },
+                {
+                  "PolicyName": "AmazonEC2FullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AmazonEC2FullAccess"
+                },
+                {
+                  "PolicyName": "IAMFullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/IAMFullAccess"
+                },
+                {
+                  "PolicyName": "AWSKeyManagementServicePowerUser",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AWSKeyManagementServicePowerUser"
+                },
+                {
+                  "PolicyName": "AmazonDynamoDBFullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AmazonDynamoDBFullAccess"
+                },
+                {
+                  "PolicyName": "AmazonS3FullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AmazonS3FullAccess"
+                },
+                {
+                  "PolicyName": "AWSCloudTrail_FullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AWSCloudTrail_FullAccess"
+                },
+                {
+                  "PolicyName": "AWSLambda_FullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AWSLambda_FullAccess"
+                }
+              ],
+              "CreateDate": "2026-06-19T00:53:48.000Z",
+              "Path": "/",
+              "UserId": "AIDAREDACTED",
+              "UserName": "REDACTED_USER"
+            }
+          }
+        }
+      ],
+      "Compliance": {
+        "Status": "PASSED",
+        "RelatedRequirements": [
+          "CIS AWS Foundations Benchmark v1.2.0/1.4"
+        ],
+        "SecurityControlId": "IAM.3",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "ruleset/cis-aws-foundations-benchmark/v/1.2.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "RESOLVED"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "INFORMATIONAL",
+          "Original": "INFORMATIONAL"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T18:35:17.552Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:000000000000:security-control/IAM.3/finding/0e1813c8-dca3-4693-a1bb-2db9a3cd62c0",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "us-east-1",
+      "GeneratorId": "security-control/IAM.3",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-07-03T17:57:46.866Z",
+      "LastObservedAt": "2026-07-29T18:33:35.639Z",
+      "CreatedAt": "2026-05-23T14:08:39.508Z",
+      "UpdatedAt": "2026-07-29T18:35:05.704Z",
+      "Severity": {
+        "Label": "MEDIUM",
+        "Normalized": 40,
+        "Original": "MEDIUM"
+      },
+      "Title": "IAM users' access keys should be rotated every 90 days or less",
+      "Description": "This AWS control checks whether the active access keys are rotated within 90 days.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/IAM.3/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-access-keys-rotated-1fe8282e",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:iam::000000000000:user/REDACTED_PROFILE",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:us-east-1::product/aws/securityhub/arn:aws:securityhub:us-east-1:000000000000:security-control/IAM.3/finding/0e1813c8-dca3-4693-a1bb-2db9a3cd62c0",
+        "PreviousComplianceStatus": "FAILED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsIamUser",
+          "Id": "arn:aws:iam::000000000000:user/REDACTED_PROFILE",
+          "Partition": "aws",
+          "Region": "us-east-1",
+          "Details": {
+            "AwsIamUser": {
+              "AttachedManagedPolicies": [
+                {
+                  "PolicyName": "IAMFullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/IAMFullAccess"
+                },
+                {
+                  "PolicyName": "AmazonSESFullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AmazonSESFullAccess"
+                },
+                {
+                  "PolicyName": "AWSSecurityHubFullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AWSSecurityHubFullAccess"
+                },
+                {
+                  "PolicyName": "AWSMarketplaceManageSubscriptions",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AWSMarketplaceManageSubscriptions"
+                },
+                {
+                  "PolicyName": "AmazonS3FullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AmazonS3FullAccess"
+                },
+                {
+                  "PolicyName": "AmazonEventBridgeFullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AmazonEventBridgeFullAccess"
+                },
+                {
+                  "PolicyName": "AmazonBedrockFullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AmazonBedrockFullAccess"
+                },
+                {
+                  "PolicyName": "AWSCloudTrail_FullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AWSCloudTrail_FullAccess"
+                },
+                {
+                  "PolicyName": "AWSCloudFormationFullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AWSCloudFormationFullAccess"
+                },
+                {
+                  "PolicyName": "AWSLambda_FullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AWSLambda_FullAccess"
+                }
+              ],
+              "CreateDate": "2026-04-02T23:06:59.000Z",
+              "Path": "/",
+              "UserId": "AIDAREDACTED",
+              "UserName": "REDACTED_USER",
+              "UserPolicyList": [
+                {
+                  "PolicyName": "AllowDescribeRegions"
+                },
+                {
+                  "PolicyName": "OscalPipelineWorkshopRead"
+                },
+                {
+                  "PolicyName": "Website-Deployment"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "Compliance": {
+        "Status": "FAILED",
+        "RelatedRequirements": [
+          "CIS AWS Foundations Benchmark v1.2.0/1.4"
+        ],
+        "SecurityControlId": "IAM.3",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "ruleset/cis-aws-foundations-benchmark/v/1.2.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "NEW"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "MEDIUM",
+          "Original": "MEDIUM"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T18:35:11.364Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:000000000000:security-control/IAM.3/finding/449b785c-d08e-4394-a86b-3e6e34d446c1",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "us-east-1",
+      "GeneratorId": "security-control/IAM.3",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-07-03T17:57:46.866Z",
+      "LastObservedAt": "2026-07-29T18:33:35.639Z",
+      "CreatedAt": "2026-05-23T14:08:39.508Z",
+      "UpdatedAt": "2026-07-29T18:35:05.703Z",
+      "Severity": {
+        "Label": "INFORMATIONAL",
+        "Normalized": 0,
+        "Original": "INFORMATIONAL"
+      },
+      "Title": "IAM users' access keys should be rotated every 90 days or less",
+      "Description": "This AWS control checks whether the active access keys are rotated within 90 days.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/IAM.3/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-access-keys-rotated-1fe8282e",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:iam::000000000000:user/REDACTED_USER",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:us-east-1::product/aws/securityhub/arn:aws:securityhub:us-east-1:000000000000:security-control/IAM.3/finding/449b785c-d08e-4394-a86b-3e6e34d446c1",
+        "PreviousComplianceStatus": "PASSED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsIamUser",
+          "Id": "arn:aws:iam::000000000000:user/REDACTED_USER",
+          "Partition": "aws",
+          "Region": "us-east-1",
+          "Details": {
+            "AwsIamUser": {
+              "CreateDate": "2026-04-29T01:31:51.000Z",
+              "Path": "/",
+              "UserId": "AIDAREDACTED",
+              "UserName": "REDACTED_USER"
+            }
+          }
+        }
+      ],
+      "Compliance": {
+        "Status": "PASSED",
+        "RelatedRequirements": [
+          "CIS AWS Foundations Benchmark v1.2.0/1.4"
+        ],
+        "SecurityControlId": "IAM.3",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "ruleset/cis-aws-foundations-benchmark/v/1.2.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "RESOLVED"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "INFORMATIONAL",
+          "Original": "INFORMATIONAL"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T18:35:20.877Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:000000000000:security-control/IAM.8/finding/86067c7c-4b27-4061-8123-0ddecba08dbb",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "us-east-1",
+      "GeneratorId": "security-control/IAM.8",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-07-03T17:56:54.180Z",
+      "LastObservedAt": "2026-07-29T18:33:36.091Z",
+      "CreatedAt": "2026-06-19T01:06:34.555Z",
+      "UpdatedAt": "2026-07-29T18:35:00.453Z",
+      "Severity": {
+        "Label": "INFORMATIONAL",
+        "Normalized": 0,
+        "Original": "INFORMATIONAL"
+      },
+      "Title": "Unused IAM user credentials should be removed",
+      "Description": "This control checks whether your IAM users have passwords or active access keys that were not used within the previous 90 days.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/IAM.8/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-iam-user-unused-credentials-check-5db3823a",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:iam::000000000000:user/REDACTED_USER",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:us-east-1::product/aws/securityhub/arn:aws:securityhub:us-east-1:000000000000:security-control/IAM.8/finding/86067c7c-4b27-4061-8123-0ddecba08dbb",
+        "PreviousComplianceStatus": "PASSED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsIamUser",
+          "Id": "arn:aws:iam::000000000000:user/REDACTED_USER",
+          "Partition": "aws",
+          "Region": "us-east-1",
+          "Details": {
+            "AwsIamUser": {
+              "AttachedManagedPolicies": [
+                {
+                  "PolicyName": "AmazonAPIGatewayAdministrator",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AmazonAPIGatewayAdministrator"
+                },
+                {
+                  "PolicyName": "AmazonEC2FullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AmazonEC2FullAccess"
+                },
+                {
+                  "PolicyName": "IAMFullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/IAMFullAccess"
+                },
+                {
+                  "PolicyName": "AWSKeyManagementServicePowerUser",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AWSKeyManagementServicePowerUser"
+                },
+                {
+                  "PolicyName": "AmazonDynamoDBFullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AmazonDynamoDBFullAccess"
+                },
+                {
+                  "PolicyName": "AmazonS3FullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AmazonS3FullAccess"
+                },
+                {
+                  "PolicyName": "AWSCloudTrail_FullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AWSCloudTrail_FullAccess"
+                },
+                {
+                  "PolicyName": "AWSLambda_FullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AWSLambda_FullAccess"
+                }
+              ],
+              "CreateDate": "2026-06-19T00:53:48.000Z",
+              "Path": "/",
+              "UserId": "AIDAREDACTED",
+              "UserName": "REDACTED_USER"
+            }
+          }
+        }
+      ],
+      "Compliance": {
+        "Status": "PASSED",
+        "RelatedRequirements": [
+          "CIS AWS Foundations Benchmark v1.2.0/1.3"
+        ],
+        "SecurityControlId": "IAM.8",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "ruleset/cis-aws-foundations-benchmark/v/1.2.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "RESOLVED"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "INFORMATIONAL",
+          "Original": "INFORMATIONAL"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T18:35:07.336Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:000000000000:security-control/IAM.8/finding/70786523-d788-4eee-a39e-7e709ad02829",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "us-east-1",
+      "GeneratorId": "security-control/IAM.8",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-07-03T17:56:54.180Z",
+      "LastObservedAt": "2026-07-29T18:33:36.091Z",
+      "CreatedAt": "2026-05-23T12:48:23.401Z",
+      "UpdatedAt": "2026-07-29T18:35:00.453Z",
+      "Severity": {
+        "Label": "INFORMATIONAL",
+        "Normalized": 0,
+        "Original": "INFORMATIONAL"
+      },
+      "Title": "Unused IAM user credentials should be removed",
+      "Description": "This control checks whether your IAM users have passwords or active access keys that were not used within the previous 90 days.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/IAM.8/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-iam-user-unused-credentials-check-5db3823a",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:iam::000000000000:user/REDACTED_USER",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:us-east-1::product/aws/securityhub/arn:aws:securityhub:us-east-1:000000000000:security-control/IAM.8/finding/70786523-d788-4eee-a39e-7e709ad02829",
+        "PreviousComplianceStatus": "PASSED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsIamUser",
+          "Id": "arn:aws:iam::000000000000:user/REDACTED_USER",
+          "Partition": "aws",
+          "Region": "us-east-1",
+          "Details": {
+            "AwsIamUser": {
+              "CreateDate": "2026-04-29T01:13:03.000Z",
+              "Path": "/",
+              "UserId": "AIDAREDACTED",
+              "UserName": "REDACTED_USER"
+            }
+          }
+        }
+      ],
+      "Compliance": {
+        "Status": "PASSED",
+        "RelatedRequirements": [
+          "CIS AWS Foundations Benchmark v1.2.0/1.3"
+        ],
+        "SecurityControlId": "IAM.8",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "ruleset/cis-aws-foundations-benchmark/v/1.2.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "RESOLVED"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "INFORMATIONAL",
+          "Original": "INFORMATIONAL"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T18:35:14.957Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:000000000000:security-control/IAM.8/finding/f40a345a-83d1-4d20-9153-6eb3c5d43021",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "us-east-1",
+      "GeneratorId": "security-control/IAM.8",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-07-03T17:56:54.180Z",
+      "LastObservedAt": "2026-07-29T18:33:36.091Z",
+      "CreatedAt": "2026-05-23T12:48:23.401Z",
+      "UpdatedAt": "2026-07-29T18:35:00.452Z",
+      "Severity": {
+        "Label": "INFORMATIONAL",
+        "Normalized": 0,
+        "Original": "INFORMATIONAL"
+      },
+      "Title": "Unused IAM user credentials should be removed",
+      "Description": "This control checks whether your IAM users have passwords or active access keys that were not used within the previous 90 days.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/IAM.8/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-iam-user-unused-credentials-check-5db3823a",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:iam::000000000000:user/REDACTED_USER",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:us-east-1::product/aws/securityhub/arn:aws:securityhub:us-east-1:000000000000:security-control/IAM.8/finding/f40a345a-83d1-4d20-9153-6eb3c5d43021",
+        "PreviousComplianceStatus": "PASSED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsIamUser",
+          "Id": "arn:aws:iam::000000000000:user/REDACTED_USER",
+          "Partition": "aws",
+          "Region": "us-east-1",
+          "Details": {
+            "AwsIamUser": {
+              "CreateDate": "2026-04-29T01:31:51.000Z",
+              "Path": "/",
+              "UserId": "AIDAREDACTED",
+              "UserName": "REDACTED_USER"
+            }
+          }
+        }
+      ],
+      "Compliance": {
+        "Status": "PASSED",
+        "RelatedRequirements": [
+          "CIS AWS Foundations Benchmark v1.2.0/1.3"
+        ],
+        "SecurityControlId": "IAM.8",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "ruleset/cis-aws-foundations-benchmark/v/1.2.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "RESOLVED"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "INFORMATIONAL",
+          "Original": "INFORMATIONAL"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T18:35:05.804Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:000000000000:security-control/IAM.8/finding/430b51ce-ee56-4094-8dd2-2983605a76dd",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "us-east-1",
+      "GeneratorId": "security-control/IAM.8",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-07-03T17:56:54.180Z",
+      "LastObservedAt": "2026-07-29T18:33:36.091Z",
+      "CreatedAt": "2026-05-23T12:48:23.400Z",
+      "UpdatedAt": "2026-07-29T18:35:00.452Z",
+      "Severity": {
+        "Label": "MEDIUM",
+        "Normalized": 40,
+        "Original": "MEDIUM"
+      },
+      "Title": "Unused IAM user credentials should be removed",
+      "Description": "This control checks whether your IAM users have passwords or active access keys that were not used within the previous 90 days.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/IAM.8/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-iam-user-unused-credentials-check-5db3823a",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:iam::000000000000:user/REDACTED_PROFILE",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:us-east-1::product/aws/securityhub/arn:aws:securityhub:us-east-1:000000000000:security-control/IAM.8/finding/430b51ce-ee56-4094-8dd2-2983605a76dd",
+        "PreviousComplianceStatus": "FAILED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsIamUser",
+          "Id": "arn:aws:iam::000000000000:user/REDACTED_PROFILE",
+          "Partition": "aws",
+          "Region": "us-east-1",
+          "Details": {
+            "AwsIamUser": {
+              "AttachedManagedPolicies": [
+                {
+                  "PolicyName": "IAMFullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/IAMFullAccess"
+                },
+                {
+                  "PolicyName": "AmazonSESFullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AmazonSESFullAccess"
+                },
+                {
+                  "PolicyName": "AWSSecurityHubFullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AWSSecurityHubFullAccess"
+                },
+                {
+                  "PolicyName": "AWSMarketplaceManageSubscriptions",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AWSMarketplaceManageSubscriptions"
+                },
+                {
+                  "PolicyName": "AmazonS3FullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AmazonS3FullAccess"
+                },
+                {
+                  "PolicyName": "AmazonEventBridgeFullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AmazonEventBridgeFullAccess"
+                },
+                {
+                  "PolicyName": "AmazonBedrockFullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AmazonBedrockFullAccess"
+                },
+                {
+                  "PolicyName": "AWSCloudTrail_FullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AWSCloudTrail_FullAccess"
+                },
+                {
+                  "PolicyName": "AWSCloudFormationFullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AWSCloudFormationFullAccess"
+                },
+                {
+                  "PolicyName": "AWSLambda_FullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AWSLambda_FullAccess"
+                }
+              ],
+              "CreateDate": "2026-04-02T23:06:59.000Z",
+              "Path": "/",
+              "UserId": "AIDAREDACTED",
+              "UserName": "REDACTED_USER",
+              "UserPolicyList": [
+                {
+                  "PolicyName": "AllowDescribeRegions"
+                },
+                {
+                  "PolicyName": "OscalPipelineWorkshopRead"
+                },
+                {
+                  "PolicyName": "Website-Deployment"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "Compliance": {
+        "Status": "FAILED",
+        "RelatedRequirements": [
+          "CIS AWS Foundations Benchmark v1.2.0/1.3"
+        ],
+        "SecurityControlId": "IAM.8",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "ruleset/cis-aws-foundations-benchmark/v/1.2.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "NEW"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "MEDIUM",
+          "Original": "MEDIUM"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T18:35:29.130Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:000000000000:security-control/IAM.5/finding/26013edd-c929-4e1a-93d4-154c077bb934",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "us-east-1",
+      "GeneratorId": "security-control/IAM.5",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-07-03T17:56:54.261Z",
+      "LastObservedAt": "2026-07-29T18:33:36.143Z",
+      "CreatedAt": "2026-05-23T12:48:42.500Z",
+      "UpdatedAt": "2026-07-29T18:34:51.673Z",
+      "Severity": {
+        "Label": "INFORMATIONAL",
+        "Normalized": 0,
+        "Original": "INFORMATIONAL"
+      },
+      "Title": "MFA should be enabled for all IAM users that have a console password",
+      "Description": "This AWS control checks whether AWS Multi-Factor Authentication (MFA) is enabled for all AWS Identity and Access Management (IAM) users that use a console password.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/IAM.5/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-mfa-enabled-for-iam-console-access-ade46e82",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:iam::000000000000:user/REDACTED_PROFILE",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:us-east-1::product/aws/securityhub/arn:aws:securityhub:us-east-1:000000000000:security-control/IAM.5/finding/26013edd-c929-4e1a-93d4-154c077bb934",
+        "PreviousComplianceStatus": "PASSED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsIamUser",
+          "Id": "arn:aws:iam::000000000000:user/REDACTED_PROFILE",
+          "Partition": "aws",
+          "Region": "us-east-1",
+          "Details": {
+            "AwsIamUser": {
+              "AttachedManagedPolicies": [
+                {
+                  "PolicyName": "IAMFullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/IAMFullAccess"
+                },
+                {
+                  "PolicyName": "AmazonSESFullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AmazonSESFullAccess"
+                },
+                {
+                  "PolicyName": "AWSSecurityHubFullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AWSSecurityHubFullAccess"
+                },
+                {
+                  "PolicyName": "AWSMarketplaceManageSubscriptions",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AWSMarketplaceManageSubscriptions"
+                },
+                {
+                  "PolicyName": "AmazonS3FullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AmazonS3FullAccess"
+                },
+                {
+                  "PolicyName": "AmazonEventBridgeFullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AmazonEventBridgeFullAccess"
+                },
+                {
+                  "PolicyName": "AmazonBedrockFullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AmazonBedrockFullAccess"
+                },
+                {
+                  "PolicyName": "AWSCloudTrail_FullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AWSCloudTrail_FullAccess"
+                },
+                {
+                  "PolicyName": "AWSCloudFormationFullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AWSCloudFormationFullAccess"
+                },
+                {
+                  "PolicyName": "AWSLambda_FullAccess",
+                  "PolicyArn": "arn:aws:iam::aws:policy/AWSLambda_FullAccess"
+                }
+              ],
+              "CreateDate": "2026-04-02T23:06:59.000Z",
+              "Path": "/",
+              "UserId": "AIDAREDACTED",
+              "UserName": "REDACTED_USER",
+              "UserPolicyList": [
+                {
+                  "PolicyName": "AllowDescribeRegions"
+                },
+                {
+                  "PolicyName": "OscalPipelineWorkshopRead"
+                },
+                {
+                  "PolicyName": "Website-Deployment"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "Compliance": {
+        "Status": "PASSED",
+        "RelatedRequirements": [
+          "CIS AWS Foundations Benchmark v1.2.0/1.2"
+        ],
+        "SecurityControlId": "IAM.5",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "ruleset/cis-aws-foundations-benchmark/v/1.2.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "RESOLVED"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "INFORMATIONAL",
+          "Original": "INFORMATIONAL"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T18:35:07.301Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:000000000000:security-control/IAM.4/finding/d957df88-ff11-4347-9263-c47942bdc1c3",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "us-east-1",
+      "GeneratorId": "security-control/IAM.4",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-05-23T13:19:42.393Z",
+      "LastObservedAt": "2026-07-29T18:33:36.022Z",
+      "CreatedAt": "2026-05-23T13:20:03.326Z",
+      "UpdatedAt": "2026-07-29T18:34:44.036Z",
+      "Severity": {
+        "Label": "INFORMATIONAL",
+        "Normalized": 0,
+        "Original": "INFORMATIONAL"
+      },
+      "Title": "IAM root user access key should not exist",
+      "Description": "This AWS control checks whether the root user access key is available.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/IAM.4/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-iam-root-access-key-check-d7ee2669",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:iam::000000000000:root",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:us-east-1::product/aws/securityhub/arn:aws:securityhub:us-east-1:000000000000:security-control/IAM.4/finding/d957df88-ff11-4347-9263-c47942bdc1c3",
+        "PreviousComplianceStatus": "PASSED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsAccount",
+          "Id": "AWS::::Account:000000000000",
+          "Partition": "aws",
+          "Region": "us-east-1"
+        }
+      ],
+      "Compliance": {
+        "Status": "PASSED",
+        "RelatedRequirements": [
+          "CIS AWS Foundations Benchmark v1.2.0/1.12"
+        ],
+        "SecurityControlId": "IAM.4",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "ruleset/cis-aws-foundations-benchmark/v/1.2.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "RESOLVED"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "INFORMATIONAL",
+          "Original": "INFORMATIONAL"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T18:35:07.152Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:000000000000:security-control/IAM.12/finding/c85cadec-bee0-4444-b245-2c781728f58b",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "us-east-1",
+      "GeneratorId": "security-control/IAM.12",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-05-23T12:46:14.256Z",
+      "LastObservedAt": "2026-07-29T18:33:35.837Z",
+      "CreatedAt": "2026-05-23T12:46:25.444Z",
+      "UpdatedAt": "2026-07-29T18:34:40.519Z",
+      "Severity": {
+        "Label": "MEDIUM",
+        "Normalized": 40,
+        "Original": "MEDIUM"
+      },
+      "Title": "Ensure IAM password policy requires at least one lowercase letter",
+      "Description": "Password policies are, in part, used to enforce password complexity requirements. IAM password policies can be used to ensure passwords are comprised of different character sets. It is recommended that the password policy require at least one lowercase letter.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/IAM.12/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-iam-password-policy-lowercase-letter-check-9ee22e79",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:iam::000000000000:root",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:us-east-1::product/aws/securityhub/arn:aws:securityhub:us-east-1:000000000000:security-control/IAM.12/finding/c85cadec-bee0-4444-b245-2c781728f58b",
+        "PreviousComplianceStatus": "FAILED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsAccount",
+          "Id": "AWS::::Account:000000000000",
+          "Partition": "aws",
+          "Region": "us-east-1"
+        }
+      ],
+      "Compliance": {
+        "Status": "FAILED",
+        "RelatedRequirements": [
+          "CIS AWS Foundations Benchmark v1.2.0/1.6"
+        ],
+        "SecurityControlId": "IAM.12",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "ruleset/cis-aws-foundations-benchmark/v/1.2.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "NEW"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "MEDIUM",
+          "Original": "MEDIUM"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T18:34:58.048Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:000000000000:security-control/CloudTrail.1/finding/fd031741-e497-4a8d-9671-d023788c5aba",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "us-east-1",
+      "GeneratorId": "security-control/CloudTrail.1",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-06-19T02:05:26.309Z",
+      "LastObservedAt": "2026-07-29T18:33:36.176Z",
+      "CreatedAt": "2026-05-23T14:01:37.786Z",
+      "UpdatedAt": "2026-07-29T18:34:38.069Z",
+      "Severity": {
+        "Label": "INFORMATIONAL",
+        "Normalized": 0,
+        "Original": "INFORMATIONAL"
+      },
+      "Title": "CloudTrail should be enabled and configured with at least one multi-Region trail that includes read and write management events",
+      "Description": "This AWS control checks that there is at least one multi-region AWS CloudTrail trail includes read and write management events.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/CloudTrail.1/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-multi-region-cloud-trail-enabled-1a6c2dc4",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:iam::000000000000:root",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:us-east-1::product/aws/securityhub/arn:aws:securityhub:us-east-1:000000000000:security-control/CloudTrail.1/finding/fd031741-e497-4a8d-9671-d023788c5aba",
+        "PreviousComplianceStatus": "PASSED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsAccount",
+          "Id": "AWS::::Account:000000000000",
+          "Partition": "aws",
+          "Region": "us-east-1"
+        }
+      ],
+      "Compliance": {
+        "Status": "PASSED",
+        "RelatedRequirements": [
+          "CIS AWS Foundations Benchmark v1.2.0/2.1"
+        ],
+        "SecurityControlId": "CloudTrail.1",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "ruleset/cis-aws-foundations-benchmark/v/1.2.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "RESOLVED"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "INFORMATIONAL",
+          "Original": "INFORMATIONAL"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T18:34:57.212Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:000000000000:security-control/IAM.9/finding/65c03210-88c5-4dc0-96dd-b03ac5175455",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "us-east-1",
+      "GeneratorId": "security-control/IAM.9",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-05-23T14:07:20.394Z",
+      "LastObservedAt": "2026-07-29T18:33:36.307Z",
+      "CreatedAt": "2026-05-23T14:08:08.657Z",
+      "UpdatedAt": "2026-07-29T18:34:37.735Z",
+      "Severity": {
+        "Label": "INFORMATIONAL",
+        "Normalized": 0,
+        "Original": "INFORMATIONAL"
+      },
+      "Title": "MFA should be enabled for the root user",
+      "Description": "This AWS control checks whether users of your AWS account require a multi-factor authentication (MFA) device to sign in with root user credentials.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/IAM.9/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-root-account-mfa-enabled-04167412",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:iam::000000000000:root",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:us-east-1::product/aws/securityhub/arn:aws:securityhub:us-east-1:000000000000:security-control/IAM.9/finding/65c03210-88c5-4dc0-96dd-b03ac5175455",
+        "PreviousComplianceStatus": "PASSED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsAccount",
+          "Id": "AWS::::Account:000000000000",
+          "Partition": "aws",
+          "Region": "us-east-1"
+        }
+      ],
+      "Compliance": {
+        "Status": "PASSED",
+        "RelatedRequirements": [
+          "CIS AWS Foundations Benchmark v1.2.0/1.13"
+        ],
+        "SecurityControlId": "IAM.9",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "ruleset/cis-aws-foundations-benchmark/v/1.2.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "RESOLVED"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "INFORMATIONAL",
+          "Original": "INFORMATIONAL"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T18:34:45.503Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:000000000000:security-control/IAM.13/finding/c457ede6-ba30-419c-b6b4-f40f65c8165b",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "us-east-1",
+      "GeneratorId": "security-control/IAM.13",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-05-23T12:46:14.290Z",
+      "LastObservedAt": "2026-07-29T18:33:35.953Z",
+      "CreatedAt": "2026-05-23T12:46:46.304Z",
+      "UpdatedAt": "2026-07-29T18:34:32.219Z",
+      "Severity": {
+        "Label": "MEDIUM",
+        "Normalized": 40,
+        "Original": "MEDIUM"
+      },
+      "Title": "Ensure IAM password policy requires at least one symbol",
+      "Description": "Password policies are, in part, used to enforce password complexity requirements. IAM password policies can be used to ensure passwords are comprised of different character sets. It is recommended that the password policy require at least one symbol.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/IAM.13/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-iam-password-policy-symbol-check-4fe83948",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:iam::000000000000:root",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:us-east-1::product/aws/securityhub/arn:aws:securityhub:us-east-1:000000000000:security-control/IAM.13/finding/c457ede6-ba30-419c-b6b4-f40f65c8165b",
+        "PreviousComplianceStatus": "FAILED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsAccount",
+          "Id": "AWS::::Account:000000000000",
+          "Partition": "aws",
+          "Region": "us-east-1"
+        }
+      ],
+      "Compliance": {
+        "Status": "FAILED",
+        "RelatedRequirements": [
+          "CIS AWS Foundations Benchmark v1.2.0/1.7"
+        ],
+        "SecurityControlId": "IAM.13",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "ruleset/cis-aws-foundations-benchmark/v/1.2.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "NEW"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "MEDIUM",
+          "Original": "MEDIUM"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T18:34:53.327Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:000000000000:security-control/EC2.6/finding/b9065d38-72f7-48f7-890e-919a4e571ed5",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "us-east-1",
+      "GeneratorId": "security-control/EC2.6",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-05-23T13:19:42.796Z",
+      "LastObservedAt": "2026-07-29T18:33:36.392Z",
+      "CreatedAt": "2026-05-23T13:19:52.130Z",
+      "UpdatedAt": "2026-07-29T18:34:30.690Z",
+      "Severity": {
+        "Label": "MEDIUM",
+        "Normalized": 40,
+        "Original": "MEDIUM"
+      },
+      "Title": "VPC flow logging should be enabled in all VPCs",
+      "Description": "This control checks whether Amazon Virtual Private Cloud flow logs are found and enabled for Amazon VPCs. The traffic type is set to 'Reject'.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/EC2.6/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-vpc-flow-logs-enabled-a1e1e71c",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:ec2:us-east-1:000000000000:vpc/vpc-0ac5f898fdc6c5696",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:us-east-1::product/aws/securityhub/arn:aws:securityhub:us-east-1:000000000000:security-control/EC2.6/finding/b9065d38-72f7-48f7-890e-919a4e571ed5",
+        "PreviousComplianceStatus": "FAILED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsEc2Vpc",
+          "Id": "arn:aws:ec2:us-east-1:000000000000:vpc/vpc-0ac5f898fdc6c5696",
+          "Partition": "aws",
+          "Region": "us-east-1",
+          "Details": {
+            "AwsEc2Vpc": {
+              "CidrBlockAssociationSet": [
+                {
+                  "AssociationId": "vpc-cidr-assoc-0b13f95d0b0882485",
+                  "CidrBlock": "172.31.0.0/16",
+                  "CidrBlockState": "associated"
+                }
+              ],
+              "DhcpOptionsId": "dopt-022ca791c14a9cc71",
+              "State": "available"
+            }
+          }
+        }
+      ],
+      "Compliance": {
+        "Status": "FAILED",
+        "RelatedRequirements": [
+          "CIS AWS Foundations Benchmark v1.2.0/2.9"
+        ],
+        "SecurityControlId": "EC2.6",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "ruleset/cis-aws-foundations-benchmark/v/1.2.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "NEW"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "MEDIUM",
+          "Original": "MEDIUM"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T18:35:12.689Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:000000000000:security-control/EC2.6/finding/94237282-7e68-4e03-b7c7-fc78b78aef2a",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "us-east-1",
+      "GeneratorId": "security-control/EC2.6",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-06-19T02:05:26.338Z",
+      "LastObservedAt": "2026-07-29T18:33:36.392Z",
+      "CreatedAt": "2026-06-19T02:06:04.834Z",
+      "UpdatedAt": "2026-07-29T18:34:30.689Z",
+      "Severity": {
+        "Label": "MEDIUM",
+        "Normalized": 40,
+        "Original": "MEDIUM"
+      },
+      "Title": "VPC flow logging should be enabled in all VPCs",
+      "Description": "This control checks whether Amazon Virtual Private Cloud flow logs are found and enabled for Amazon VPCs. The traffic type is set to 'Reject'.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/EC2.6/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-vpc-flow-logs-enabled-a1e1e71c",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:ec2:us-east-1:000000000000:vpc/vpc-0e52441847d9eb5ec",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:us-east-1::product/aws/securityhub/arn:aws:securityhub:us-east-1:000000000000:security-control/EC2.6/finding/94237282-7e68-4e03-b7c7-fc78b78aef2a",
+        "PreviousComplianceStatus": "FAILED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsEc2Vpc",
+          "Id": "arn:aws:ec2:us-east-1:000000000000:vpc/vpc-0e52441847d9eb5ec",
+          "Partition": "aws",
+          "Region": "us-east-1",
+          "Tags": {
+            "Project": "acme-health-intake",
+            "ManagedBy": "terraform",
+            "DataClass": "phi",
+            "Name": "acme-health-intake-vpc",
+            "Workload": "patient-intake-api"
+          },
+          "Details": {
+            "AwsEc2Vpc": {
+              "CidrBlockAssociationSet": [
+                {
+                  "AssociationId": "vpc-cidr-assoc-07ff17bf429a50aeb",
+                  "CidrBlock": "10.42.0.0/16",
+                  "CidrBlockState": "associated"
+                }
+              ],
+              "DhcpOptionsId": "dopt-022ca791c14a9cc71",
+              "State": "available"
+            }
+          }
+        }
+      ],
+      "Compliance": {
+        "Status": "FAILED",
+        "RelatedRequirements": [
+          "CIS AWS Foundations Benchmark v1.2.0/2.9"
+        ],
+        "SecurityControlId": "EC2.6",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "ruleset/cis-aws-foundations-benchmark/v/1.2.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "NEW"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "MEDIUM",
+          "Original": "MEDIUM"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T18:35:07.305Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:000000000000:security-control/EC2.13/finding/76164450-77d1-4398-9b75-403c98f7df7f",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "us-east-1",
+      "GeneratorId": "security-control/EC2.13",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-06-19T02:18:24.153Z",
+      "LastObservedAt": "2026-07-29T18:33:36.244Z",
+      "CreatedAt": "2026-06-19T02:18:37.246Z",
+      "UpdatedAt": "2026-07-29T18:34:28.715Z",
+      "Severity": {
+        "Label": "INFORMATIONAL",
+        "Normalized": 0,
+        "Original": "INFORMATIONAL"
+      },
+      "Title": "Security groups should not allow ingress from 0.0.0.0/0 or ::/0 to port 22",
+      "Description": "This control checks whether an Amazon EC2 security group allows ingress from \u20180.0.0.0/0\u2019 or \u2018::/0\u2019 to port 22. The control fails if the security group allows ingress from \u20180.0.0.0/0\u2019 or \u2018::/0\u2019 to port 22.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/EC2.13/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-restricted-ssh-fa76c047",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:ec2:us-east-1:000000000000:security-group/sg-048ecd8b11410840f",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:us-east-1::product/aws/securityhub/arn:aws:securityhub:us-east-1:000000000000:security-control/EC2.13/finding/76164450-77d1-4398-9b75-403c98f7df7f",
+        "PreviousComplianceStatus": "PASSED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsEc2SecurityGroup",
+          "Id": "arn:aws:ec2:us-east-1:000000000000:security-group/sg-048ecd8b11410840f",
+          "Partition": "aws",
+          "Region": "us-east-1",
+          "Tags": {
+            "Project": "acme-health-intake",
+            "ManagedBy": "terraform",
+            "DataClass": "phi",
+            "Name": "acme-health-intake-lambda-sg",
+            "Workload": "patient-intake-api"
+          },
+          "Details": {
+            "AwsEc2SecurityGroup": {
+              "GroupName": "acme-health-intake-lambda-f88cc5df",
+              "GroupId": "sg-048ecd8b11410840f",
+              "OwnerId": "000000000000",
+              "VpcId": "vpc-0e52441847d9eb5ec",
+              "IpPermissionsEgress": [
+                {
+                  "IpProtocol": "-1",
+                  "IpRanges": [
+                    {
+                      "CidrIp": "0.0.0.0/0"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "Compliance": {
+        "Status": "PASSED",
+        "RelatedRequirements": [
+          "CIS AWS Foundations Benchmark v1.2.0/4.1"
+        ],
+        "SecurityControlId": "EC2.13",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "ruleset/cis-aws-foundations-benchmark/v/1.2.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "RESOLVED"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "INFORMATIONAL",
+          "Original": "INFORMATIONAL"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T18:35:02.061Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:000000000000:security-control/EC2.13/finding/e98fd989-7e30-47d9-87f5-1659cc1cd699",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "us-east-1",
+      "GeneratorId": "security-control/EC2.13",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-05-23T14:01:27.645Z",
+      "LastObservedAt": "2026-07-29T18:33:36.244Z",
+      "CreatedAt": "2026-05-23T14:02:16.039Z",
+      "UpdatedAt": "2026-07-29T18:34:28.714Z",
+      "Severity": {
+        "Label": "INFORMATIONAL",
+        "Normalized": 0,
+        "Original": "INFORMATIONAL"
+      },
+      "Title": "Security groups should not allow ingress from 0.0.0.0/0 or ::/0 to port 22",
+      "Description": "This control checks whether an Amazon EC2 security group allows ingress from \u20180.0.0.0/0\u2019 or \u2018::/0\u2019 to port 22. The control fails if the security group allows ingress from \u20180.0.0.0/0\u2019 or \u2018::/0\u2019 to port 22.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/EC2.13/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-restricted-ssh-fa76c047",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:ec2:us-east-1:000000000000:security-group/sg-0fbe59af14c3e5d62",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:us-east-1::product/aws/securityhub/arn:aws:securityhub:us-east-1:000000000000:security-control/EC2.13/finding/e98fd989-7e30-47d9-87f5-1659cc1cd699",
+        "PreviousComplianceStatus": "PASSED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsEc2SecurityGroup",
+          "Id": "arn:aws:ec2:us-east-1:000000000000:security-group/sg-0fbe59af14c3e5d62",
+          "Partition": "aws",
+          "Region": "us-east-1",
+          "Details": {
+            "AwsEc2SecurityGroup": {
+              "GroupName": "default",
+              "GroupId": "sg-0fbe59af14c3e5d62",
+              "OwnerId": "000000000000",
+              "VpcId": "vpc-0ac5f898fdc6c5696",
+              "IpPermissions": [
+                {
+                  "IpProtocol": "-1",
+                  "UserIdGroupPairs": [
+                    {
+                      "GroupId": "sg-0fbe59af14c3e5d62",
+                      "UserId": "AIDAREDACTED"
+                    }
+                  ]
+                }
+              ],
+              "IpPermissionsEgress": [
+                {
+                  "IpProtocol": "-1",
+                  "IpRanges": [
+                    {
+                      "CidrIp": "0.0.0.0/0"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "Compliance": {
+        "Status": "PASSED",
+        "RelatedRequirements": [
+          "CIS AWS Foundations Benchmark v1.2.0/4.1"
+        ],
+        "SecurityControlId": "EC2.13",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "ruleset/cis-aws-foundations-benchmark/v/1.2.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "RESOLVED"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "INFORMATIONAL",
+          "Original": "INFORMATIONAL"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T18:34:46.146Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:000000000000:security-control/EC2.13/finding/b982775d-e375-476e-b267-b8f839aec514",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "us-east-1",
+      "GeneratorId": "security-control/EC2.13",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-06-19T01:08:58.324Z",
+      "LastObservedAt": "2026-07-29T18:33:36.244Z",
+      "CreatedAt": "2026-06-19T01:09:48.441Z",
+      "UpdatedAt": "2026-07-29T18:34:28.713Z",
+      "Severity": {
+        "Label": "INFORMATIONAL",
+        "Normalized": 0,
+        "Original": "INFORMATIONAL"
+      },
+      "Title": "Security groups should not allow ingress from 0.0.0.0/0 or ::/0 to port 22",
+      "Description": "This control checks whether an Amazon EC2 security group allows ingress from \u20180.0.0.0/0\u2019 or \u2018::/0\u2019 to port 22. The control fails if the security group allows ingress from \u20180.0.0.0/0\u2019 or \u2018::/0\u2019 to port 22.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/EC2.13/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-restricted-ssh-fa76c047",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:ec2:us-east-1:000000000000:security-group/sg-092e81168e84eefb3",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:us-east-1::product/aws/securityhub/arn:aws:securityhub:us-east-1:000000000000:security-control/EC2.13/finding/b982775d-e375-476e-b267-b8f839aec514",
+        "PreviousComplianceStatus": "PASSED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsEc2SecurityGroup",
+          "Id": "arn:aws:ec2:us-east-1:000000000000:security-group/sg-092e81168e84eefb3",
+          "Partition": "aws",
+          "Region": "us-east-1",
+          "Details": {
+            "AwsEc2SecurityGroup": {
+              "GroupName": "default",
+              "GroupId": "sg-092e81168e84eefb3",
+              "OwnerId": "000000000000",
+              "VpcId": "vpc-0e52441847d9eb5ec",
+              "IpPermissions": [
+                {
+                  "IpProtocol": "-1",
+                  "UserIdGroupPairs": [
+                    {
+                      "GroupId": "sg-092e81168e84eefb3",
+                      "UserId": "AIDAREDACTED"
+                    }
+                  ]
+                }
+              ],
+              "IpPermissionsEgress": [
+                {
+                  "IpProtocol": "-1",
+                  "IpRanges": [
+                    {
+                      "CidrIp": "0.0.0.0/0"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "Compliance": {
+        "Status": "PASSED",
+        "RelatedRequirements": [
+          "CIS AWS Foundations Benchmark v1.2.0/4.1"
+        ],
+        "SecurityControlId": "EC2.13",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "ruleset/cis-aws-foundations-benchmark/v/1.2.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "RESOLVED"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "INFORMATIONAL",
+          "Original": "INFORMATIONAL"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T18:34:35.089Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:000000000000:security-control/CloudTrail.4/finding/39c5e6a0-a244-4f91-a6f6-39b8cf6f2331",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "us-east-1",
+      "GeneratorId": "security-control/CloudTrail.4",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-05-23T12:46:13.771Z",
+      "LastObservedAt": "2026-07-29T18:33:35.757Z",
+      "CreatedAt": "2026-05-23T12:46:50.223Z",
+      "UpdatedAt": "2026-07-29T18:34:26.369Z",
+      "Severity": {
+        "Label": "INFORMATIONAL",
+        "Normalized": 0,
+        "Original": "INFORMATIONAL"
+      },
+      "Title": "CloudTrail log file validation should be enabled",
+      "Description": "This AWS control checks whether CloudTrail log file validation is enabled.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/CloudTrail.4/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-cloud-trail-log-file-validation-enabled-5bf51eba",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:cloudtrail:us-east-2:000000000000:trail/AccountTrail",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:us-east-1::product/aws/securityhub/arn:aws:securityhub:us-east-1:000000000000:security-control/CloudTrail.4/finding/39c5e6a0-a244-4f91-a6f6-39b8cf6f2331",
+        "PreviousComplianceStatus": "PASSED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsCloudTrailTrail",
+          "Id": "arn:aws:cloudtrail:us-east-2:000000000000:trail/AccountTrail",
+          "Partition": "aws",
+          "Region": "us-east-1"
+        }
+      ],
+      "Compliance": {
+        "Status": "PASSED",
+        "RelatedRequirements": [
+          "CIS AWS Foundations Benchmark v1.2.0/2.2"
+        ],
+        "SecurityControlId": "CloudTrail.4",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "ruleset/cis-aws-foundations-benchmark/v/1.2.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "RESOLVED"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "INFORMATIONAL",
+          "Original": "INFORMATIONAL"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T18:34:56.702Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:000000000000:security-control/CloudTrail.4/finding/0f9c679d-7369-47a4-a981-cb34e009ab34",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "us-east-1",
+      "GeneratorId": "security-control/CloudTrail.4",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-06-19T13:34:28.901Z",
+      "LastObservedAt": "2026-07-29T18:33:35.757Z",
+      "CreatedAt": "2026-06-19T13:34:51.539Z",
+      "UpdatedAt": "2026-07-29T18:34:26.369Z",
+      "Severity": {
+        "Label": "INFORMATIONAL",
+        "Normalized": 0,
+        "Original": "INFORMATIONAL"
+      },
+      "Title": "CloudTrail log file validation should be enabled",
+      "Description": "This AWS control checks whether CloudTrail log file validation is enabled.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/CloudTrail.4/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-cloud-trail-log-file-validation-enabled-5bf51eba",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:cloudtrail:us-east-1:000000000000:trail/acme-health-intake-mgmt",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:us-east-1::product/aws/securityhub/arn:aws:securityhub:us-east-1:000000000000:security-control/CloudTrail.4/finding/0f9c679d-7369-47a4-a981-cb34e009ab34",
+        "PreviousComplianceStatus": "PASSED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsCloudTrailTrail",
+          "Id": "arn:aws:cloudtrail:us-east-1:000000000000:trail/acme-health-intake-mgmt",
+          "Partition": "aws",
+          "Region": "us-east-1",
+          "Tags": {
+            "Project": "acme-health-intake",
+            "ManagedBy": "terraform",
+            "DataClass": "phi",
+            "Workload": "patient-intake-api"
+          },
+          "Details": {
+            "AwsCloudTrailTrail": {
+              "HasCustomEventSelectors": false,
+              "HomeRegion": "us-east-1",
+              "IncludeGlobalServiceEvents": true,
+              "IsMultiRegionTrail": true,
+              "IsOrganizationTrail": false,
+              "KmsKeyId": "arn:aws:kms:us-east-1:000000000000:key/388c71f4-d750-417c-a672-318e7bf1b826",
+              "LogFileValidationEnabled": true,
+              "Name": "acme-health-intake-mgmt",
+              "S3BucketName": "acme-health-intake-cloudtrail-f88cc5df"
+            }
+          }
+        }
+      ],
+      "Compliance": {
+        "Status": "PASSED",
+        "RelatedRequirements": [
+          "CIS AWS Foundations Benchmark v1.2.0/2.2"
+        ],
+        "SecurityControlId": "CloudTrail.4",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "ruleset/cis-aws-foundations-benchmark/v/1.2.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "RESOLVED"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "INFORMATIONAL",
+          "Original": "INFORMATIONAL"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T18:34:34.244Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:000000000000:security-control/CloudTrail.5/finding/6652e48c-1409-40f5-ac20-806979ca8e6c",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "us-east-1",
+      "GeneratorId": "security-control/CloudTrail.5",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-06-19T02:05:26.066Z",
+      "LastObservedAt": "2026-07-29T18:33:35.666Z",
+      "CreatedAt": "2026-06-19T02:06:11.112Z",
+      "UpdatedAt": "2026-07-29T18:34:25.245Z",
+      "Severity": {
+        "Label": "MEDIUM",
+        "Normalized": 40,
+        "Original": "MEDIUM"
+      },
+      "Title": "CloudTrail trails should be integrated with Amazon CloudWatch Logs",
+      "Description": "This AWS control checks whether AWS CloudTrail trails are configured to send logs to Amazon CloudWatch Logs.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/CloudTrail.5/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-cloud-trail-cloud-watch-logs-enabled-05cf441e",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "aws/securityhub/annotation": "The CloudTrail trail is not associated with any CloudWatch Logs log group ARN.",
+        "Resources:0/Id": "arn:aws:cloudtrail:us-east-1:000000000000:trail/acme-health-intake-mgmt",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:us-east-1::product/aws/securityhub/arn:aws:securityhub:us-east-1:000000000000:security-control/CloudTrail.5/finding/6652e48c-1409-40f5-ac20-806979ca8e6c",
+        "PreviousComplianceStatus": "FAILED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsCloudTrailTrail",
+          "Id": "arn:aws:cloudtrail:us-east-1:000000000000:trail/acme-health-intake-mgmt",
+          "Partition": "aws",
+          "Region": "us-east-1",
+          "Tags": {
+            "Project": "acme-health-intake",
+            "ManagedBy": "terraform",
+            "DataClass": "phi",
+            "Workload": "patient-intake-api"
+          },
+          "Details": {
+            "AwsCloudTrailTrail": {
+              "HasCustomEventSelectors": false,
+              "HomeRegion": "us-east-1",
+              "IncludeGlobalServiceEvents": true,
+              "IsMultiRegionTrail": true,
+              "IsOrganizationTrail": false,
+              "KmsKeyId": "arn:aws:kms:us-east-1:000000000000:key/388c71f4-d750-417c-a672-318e7bf1b826",
+              "LogFileValidationEnabled": true,
+              "Name": "acme-health-intake-mgmt",
+              "S3BucketName": "acme-health-intake-cloudtrail-f88cc5df"
+            }
+          }
+        }
+      ],
+      "Compliance": {
+        "Status": "FAILED",
+        "RelatedRequirements": [
+          "CIS AWS Foundations Benchmark v1.2.0/2.4"
+        ],
+        "SecurityControlId": "CloudTrail.5",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "ruleset/cis-aws-foundations-benchmark/v/1.2.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "NEW"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "MEDIUM",
+          "Original": "MEDIUM"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T18:34:39.014Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:000000000000:security-control/CloudTrail.5/finding/61f0c4b4-118f-4ab6-935c-321b8aa0b787",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "us-east-1",
+      "GeneratorId": "security-control/CloudTrail.5",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-05-23T14:01:26.359Z",
+      "LastObservedAt": "2026-07-29T18:33:35.666Z",
+      "CreatedAt": "2026-05-23T14:01:55.636Z",
+      "UpdatedAt": "2026-07-29T18:34:25.245Z",
+      "Severity": {
+        "Label": "INFORMATIONAL",
+        "Normalized": 0,
+        "Original": "INFORMATIONAL"
+      },
+      "Title": "CloudTrail trails should be integrated with Amazon CloudWatch Logs",
+      "Description": "This AWS control checks whether AWS CloudTrail trails are configured to send logs to Amazon CloudWatch Logs.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/CloudTrail.5/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-cloud-trail-cloud-watch-logs-enabled-05cf441e",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:cloudtrail:us-east-2:000000000000:trail/AccountTrail",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:us-east-1::product/aws/securityhub/arn:aws:securityhub:us-east-1:000000000000:security-control/CloudTrail.5/finding/61f0c4b4-118f-4ab6-935c-321b8aa0b787",
+        "PreviousComplianceStatus": "PASSED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsCloudTrailTrail",
+          "Id": "arn:aws:cloudtrail:us-east-2:000000000000:trail/AccountTrail",
+          "Partition": "aws",
+          "Region": "us-east-1"
+        }
+      ],
+      "Compliance": {
+        "Status": "PASSED",
+        "RelatedRequirements": [
+          "CIS AWS Foundations Benchmark v1.2.0/2.4"
+        ],
+        "SecurityControlId": "CloudTrail.5",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "ruleset/cis-aws-foundations-benchmark/v/1.2.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "RESOLVED"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "INFORMATIONAL",
+          "Original": "INFORMATIONAL"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T18:34:47.656Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:000000000000:security-control/IAM.16/finding/48f9f9d0-c704-42ec-8296-15306d3a5c3e",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "us-east-1",
+      "GeneratorId": "security-control/IAM.16",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-05-23T14:01:27.123Z",
+      "LastObservedAt": "2026-07-29T18:33:35.922Z",
+      "CreatedAt": "2026-05-23T14:02:29.074Z",
+      "UpdatedAt": "2026-07-29T18:34:24.327Z",
+      "Severity": {
+        "Label": "LOW",
+        "Normalized": 1,
+        "Original": "LOW"
+      },
+      "Title": "Ensure IAM password policy prevents password reuse",
+      "Description": "IAM password policies can prevent the reuse of a given password by the same user. It is recommended that the password policy prevent the reuse of passwords.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/IAM.16/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-iam-password-policy-prevent-reuse-check-a7781bb5",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:iam::000000000000:root",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:us-east-1::product/aws/securityhub/arn:aws:securityhub:us-east-1:000000000000:security-control/IAM.16/finding/48f9f9d0-c704-42ec-8296-15306d3a5c3e",
+        "PreviousComplianceStatus": "FAILED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsAccount",
+          "Id": "AWS::::Account:000000000000",
+          "Partition": "aws",
+          "Region": "us-east-1"
+        }
+      ],
+      "Compliance": {
+        "Status": "FAILED",
+        "RelatedRequirements": [
+          "CIS AWS Foundations Benchmark v1.2.0/1.10"
+        ],
+        "SecurityControlId": "IAM.16",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "ruleset/cis-aws-foundations-benchmark/v/1.2.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "NEW"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "LOW",
+          "Original": "LOW"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T18:34:35.131Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:000000000000:security-control/CloudTrail.2/finding/fe463324-c396-461b-943e-bcd19208e75a",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "us-east-1",
+      "GeneratorId": "security-control/CloudTrail.2",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-05-23T13:19:42.096Z",
+      "LastObservedAt": "2026-07-29T18:33:35.728Z",
+      "CreatedAt": "2026-05-23T13:20:31.177Z",
+      "UpdatedAt": "2026-07-29T18:34:23.313Z",
+      "Severity": {
+        "Label": "INFORMATIONAL",
+        "Normalized": 0,
+        "Original": "INFORMATIONAL"
+      },
+      "Title": "CloudTrail should have encryption at-rest enabled",
+      "Description": "This AWS control checks whether AWS CloudTrail is configured to use the server side encryption (SSE) AWS Key Management Service (AWS KMS) customer master key (CMK) encryption. The check will pass if the KmsKeyId is defined.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/CloudTrail.2/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-cloud-trail-encryption-enabled-5049dca9",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:cloudtrail:us-east-2:000000000000:trail/AccountTrail",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:us-east-1::product/aws/securityhub/arn:aws:securityhub:us-east-1:000000000000:security-control/CloudTrail.2/finding/fe463324-c396-461b-943e-bcd19208e75a",
+        "PreviousComplianceStatus": "PASSED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsCloudTrailTrail",
+          "Id": "arn:aws:cloudtrail:us-east-2:000000000000:trail/AccountTrail",
+          "Partition": "aws",
+          "Region": "us-east-1"
+        }
+      ],
+      "Compliance": {
+        "Status": "PASSED",
+        "RelatedRequirements": [
+          "CIS AWS Foundations Benchmark v1.2.0/2.7"
+        ],
+        "SecurityControlId": "CloudTrail.2",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "ruleset/cis-aws-foundations-benchmark/v/1.2.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "RESOLVED"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "INFORMATIONAL",
+          "Original": "INFORMATIONAL"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T18:34:57.133Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:000000000000:security-control/CloudTrail.2/finding/6ce51c5a-697c-42fe-8bca-92f9dcc85432",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "us-east-1",
+      "GeneratorId": "security-control/CloudTrail.2",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-06-19T02:05:26.108Z",
+      "LastObservedAt": "2026-07-29T18:33:35.728Z",
+      "CreatedAt": "2026-06-19T02:06:16.584Z",
+      "UpdatedAt": "2026-07-29T18:34:23.313Z",
+      "Severity": {
+        "Label": "INFORMATIONAL",
+        "Normalized": 0,
+        "Original": "INFORMATIONAL"
+      },
+      "Title": "CloudTrail should have encryption at-rest enabled",
+      "Description": "This AWS control checks whether AWS CloudTrail is configured to use the server side encryption (SSE) AWS Key Management Service (AWS KMS) customer master key (CMK) encryption. The check will pass if the KmsKeyId is defined.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/CloudTrail.2/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-cloud-trail-encryption-enabled-5049dca9",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:cloudtrail:us-east-1:000000000000:trail/acme-health-intake-mgmt",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:us-east-1::product/aws/securityhub/arn:aws:securityhub:us-east-1:000000000000:security-control/CloudTrail.2/finding/6ce51c5a-697c-42fe-8bca-92f9dcc85432",
+        "PreviousComplianceStatus": "PASSED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsCloudTrailTrail",
+          "Id": "arn:aws:cloudtrail:us-east-1:000000000000:trail/acme-health-intake-mgmt",
+          "Partition": "aws",
+          "Region": "us-east-1",
+          "Tags": {
+            "Project": "acme-health-intake",
+            "ManagedBy": "terraform",
+            "DataClass": "phi",
+            "Workload": "patient-intake-api"
+          },
+          "Details": {
+            "AwsCloudTrailTrail": {
+              "HasCustomEventSelectors": false,
+              "HomeRegion": "us-east-1",
+              "IncludeGlobalServiceEvents": true,
+              "IsMultiRegionTrail": true,
+              "IsOrganizationTrail": false,
+              "KmsKeyId": "arn:aws:kms:us-east-1:000000000000:key/388c71f4-d750-417c-a672-318e7bf1b826",
+              "LogFileValidationEnabled": true,
+              "Name": "acme-health-intake-mgmt",
+              "S3BucketName": "acme-health-intake-cloudtrail-f88cc5df"
+            }
+          }
+        }
+      ],
+      "Compliance": {
+        "Status": "PASSED",
+        "RelatedRequirements": [
+          "CIS AWS Foundations Benchmark v1.2.0/2.7"
+        ],
+        "SecurityControlId": "CloudTrail.2",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "ruleset/cis-aws-foundations-benchmark/v/1.2.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "RESOLVED"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "INFORMATIONAL",
+          "Original": "INFORMATIONAL"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T18:34:30.572Z"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:000000000000:security-control/IAM.11/finding/fbd5b6ae-3c1b-44aa-97d8-a29541eb5d60",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "ProductName": "Security Hub",
+      "CompanyName": "AWS",
+      "Region": "us-east-1",
+      "GeneratorId": "security-control/IAM.11",
+      "AwsAccountId": "000000000000",
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "FirstObservedAt": "2026-05-23T13:19:42.281Z",
+      "LastObservedAt": "2026-07-29T18:33:35.989Z",
+      "CreatedAt": "2026-05-23T13:20:13.513Z",
+      "UpdatedAt": "2026-07-29T18:34:14.173Z",
+      "Severity": {
+        "Label": "MEDIUM",
+        "Normalized": 40,
+        "Original": "MEDIUM"
+      },
+      "Title": "Ensure IAM password policy requires at least one uppercase letter",
+      "Description": "Password policies are, in part, used to enforce password complexity requirements. IAM password policies can be used to ensure passwords are comprised of different character sets. It is recommended that the password policy require at least one uppercase letter.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "For information on how to correct this issue, consult the AWS Security Hub controls documentation.",
+          "Url": "https://docs.aws.amazon.com/console/securityhub/IAM.11/remediation"
+        }
+      },
+      "ProductFields": {
+        "RelatedAWSResources:0/name": "securityhub-iam-password-policy-uppercase-letter-check-fe90410b",
+        "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+        "aws/securityhub/ProductName": "Security Hub",
+        "aws/securityhub/CompanyName": "AWS",
+        "Resources:0/Id": "arn:aws:iam::000000000000:root",
+        "aws/securityhub/FindingId": "arn:aws:securityhub:us-east-1::product/aws/securityhub/arn:aws:securityhub:us-east-1:000000000000:security-control/IAM.11/finding/fbd5b6ae-3c1b-44aa-97d8-a29541eb5d60",
+        "PreviousComplianceStatus": "FAILED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsAccount",
+          "Id": "AWS::::Account:000000000000",
+          "Partition": "aws",
+          "Region": "us-east-1"
+        }
+      ],
+      "Compliance": {
+        "Status": "FAILED",
+        "RelatedRequirements": [
+          "CIS AWS Foundations Benchmark v1.2.0/1.5"
+        ],
+        "SecurityControlId": "IAM.11",
+        "AssociatedStandards": [
+          {
+            "StandardsId": "ruleset/cis-aws-foundations-benchmark/v/1.2.0"
+          }
+        ]
+      },
+      "WorkflowState": "NEW",
+      "Workflow": {
+        "Status": "NEW"
+      },
+      "RecordState": "ACTIVE",
+      "FindingProviderFields": {
+        "Severity": {
+          "Label": "MEDIUM",
+          "Original": "MEDIUM"
+        },
+        "Types": [
+          "Software and Configuration Checks/Industry and Regulatory Standards"
+        ]
+      },
+      "ProcessedAt": "2026-07-29T18:34:55.462Z"
+    }
+  ],
+  "NextToken": "U2FsdGVkX1+6xAgOafbA5h327nEjvKVB039UPyRqPrk/oscS3CyaXDuZf83x02uv+VsVCG/9WuxutKEkG6o5FjrRjKSB/hiTGFAQ+BbXqLFdqMIQ602rtVbUnpOEu8+NKMz1a71v7IjPVtizWCV/j09YPsEYhzBHTARee5Zhkc6F4c7MtpcpqYEJrrrJGDbTRLFYJYonvFcLuQGdH/fXsPuKYzPLmHsS2t/ERR2VX5suJwwMAwdL+aVN1Xt2W9raXRR2hqY/cn7f/71TXQEnuVlCMcZPVf1lsRrqBa5Wia/yPBgrJ1lyjRrJpVT0F+HbvZu9PMiAVbcKShSsgmBENnYV4oKRDA3XF8qYJZPbAWiOuo+ZNflj8j4/e2SVov8NqjMklyVcgf7qiVJXvsaVpACCuemjGyaVDWMvkgkAi5e+fDhW+6xfTga03lw/cIbDKWIoQXYZQLogdtSA8K+vdxv4GkfPzgMB6LrkBIS8PR0="
+}
