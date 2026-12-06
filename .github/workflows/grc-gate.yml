@@ -17,6 +17,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Block Terraform state and live AWS account IDs (same command locally:
+      # python3 scripts/scan-cloud-secrets.py)
+      - name: Scan for committed cloud state and live account IDs
+        run: |
+          set -euo pipefail
+          python3 scripts/scan-cloud-secrets.py
+
       # --- Week 3: install Conftest (pinned) ---
       - name: Install Conftest (pinned v0.56.0)
         run: |
